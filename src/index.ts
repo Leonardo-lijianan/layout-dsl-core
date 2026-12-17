@@ -55,6 +55,6 @@ console.log(`校验 ${projectFilePath}:`);
 if (validateLdc(ldcDocBundle.value)) {
   console.log('数据校验通过');
 } else {
-  const errs: string = getYamlValidateErrorDetail(validateCompsDef.errors, ldcDocBundle.doc, ldcDocBundle.source);
+  const errs: string = getYamlValidateErrorDetail(validateLdc.errors, ldcDocBundle.doc, ldcDocBundle.source);
   console.error(errs);
 }
