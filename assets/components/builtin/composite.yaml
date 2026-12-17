@@ -15,7 +15,7 @@ componentDefs:
       slots: []
       events: [onQuery, onReset]
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -57,7 +57,7 @@ componentDefs:
       slots: []
       events: [onRowClick, onPageChange]
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -167,7 +167,7 @@ componentDefs:
       slots: [header, footer]
       events: [onOk, onCancel]
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -203,7 +203,7 @@ componentDefs:
       slots: []
       events: []
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -252,7 +252,7 @@ componentDefs:
       slots: []
       events: [onChange]
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -302,7 +302,7 @@ componentDefs:
       slots: []
       events: [onSelect, onCheck]
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -337,7 +337,7 @@ componentDefs:
     category: 原子组件
     capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [onClick] }
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -383,7 +383,7 @@ componentDefs:
     category: 原子组件
     capabilities: { container: false, layout: false, atomic: true, style: true, bindable: true, slots: [], events: [onClose] }
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -409,7 +409,7 @@ componentDefs:
     category: 原子组件
     capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [] }
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -438,7 +438,7 @@ componentDefs:
     category: 原子组件
     capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [] }
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -464,7 +464,7 @@ componentDefs:
     category: 原子组件
     capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [onClose] }
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -497,7 +497,7 @@ componentDefs:
     category: 原子组件
     capabilities: { container: false, layout: false, atomic: true, style: true, bindable: true, slots: [], events: [] }
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -529,7 +529,7 @@ componentDefs:
     category: 原子组件
     capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [] }
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -559,7 +559,7 @@ componentDefs:
     category: 原子组件
     capabilities: { container: false, layout: false, atomic: true, style: true, bindable: true, slots: [], events: [] }
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:
@@ -592,7 +592,7 @@ componentDefs:
     category: 原子组件
     capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [] }
     defaults: {}
-    props:
+    propsSchema:
       type: object
       additionalProperties: false
       properties:

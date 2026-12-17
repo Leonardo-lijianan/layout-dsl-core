@@ -15,7 +15,7 @@ properties:
 $defs:
   componentDef:
     type: object
-    required: [type, version, label, category, capabilities, props]
+    required: [type, version, label, category, capabilities, propsSchema]
     additionalProperties: false
     properties:
       type:     { type: string, pattern: "^[A-Z][A-Za-z0-9]*$" }
@@ -36,7 +36,7 @@ $defs:
           events:    { type: array, items: { type: string } }
       defaults:
         type: object
-      props:
+      propsSchema:
         $ref: "#/$defs/propObjectSchema"
 
   # additionalProperties 关键字：既可以是布尔值，也可以是子 schema 节点
@@ -45,7 +45,7 @@ $defs:
       - { type: boolean }
       - { $ref: "#/$defs/propNode" }
 
-  # 约束“顶层 props 必须是 object schema”
+  # 约束“顶层 propsSchema 必须是 object schema”
   propObjectSchema:
     type: object
     required: [type, properties]

@@ -34,7 +34,7 @@ for (const filePath of COMPS_YAML_FILE_PATHS) {
   if (validateCompsDef(bundle.value)) {
     console.log('数据校验通过');
     for (const comp of bundle.value.componentDefs) {
-      const validatePropParticle = ajv.compile(comp.props);
+      const validatePropParticle = ajv.compile(comp.propsSchema);
       propSchemaMap.set(comp.type, validatePropParticle);
     }
   } else {
@@ -50,10 +50,15 @@ const projectFilePath: string = 'projects/example.ldc.yaml';
 
 const ldcDocBundle = await loadLdcDocFile(projectFilePath);
 
+
+
 // 验证ldcDoc
 console.log(`校验 ${projectFilePath}:`);
 if (validateLdc(ldcDocBundle.value)) {
   console.log('数据校验通过');
+  // validateProps()
+  // ldcDocBundle.value.layout.props
+  // ldcDocBundle.value.layout.children
 } else {
   const errs: string = getYamlValidateErrorDetail(validateLdc.errors, ldcDocBundle.doc, ldcDocBundle.source);
   console.error(errs);
