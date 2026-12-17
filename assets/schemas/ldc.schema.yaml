@@ -1,8 +1,9 @@
 # schemas/ldc.schema.yaml
 $id: "ldc:doc"
+$comment: "version: 0.1.0"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 type: object
-required: [dsl, version, meta, components]
+required: [dsl, version, meta, layout]
 additionalProperties: false
 
 properties:
@@ -13,8 +14,6 @@ properties:
     pattern: "^\\d+\\.\\d+\\.\\d+$"
   meta:
     $ref: "#/$defs/ldcMeta"
-  layout:
-    type: string
   permissions:
     type: array
     items: { type: string }
@@ -22,18 +21,17 @@ properties:
     type: object
     additionalProperties:
       $ref: "#/$defs/stateDef"
-  components:
+  # 排版树：参与文档流的节点树根（原 components / componentDefs）
+  layout:
+    $ref: "#/$defs/ldcNode"
+  # 浮层区：不挂进文档流，按 id 引用（原 modals）
+  overlays:
     type: array
-    items:
-      $ref: "#/$defs/ldcNode"
+    items: { $ref: "#/$defs/ldcNode" }
   actions:
     type: object
     additionalProperties:
       $ref: "#/$defs/actionDef"
-  modals:
-    type: object
-    additionalProperties:
-      $ref: "#/$defs/modalDef"
   dicts:
     type: object
     additionalProperties:
@@ -109,6 +107,7 @@ $defs:
     additionalProperties: false
     properties:
       type: { const: "openModal" }
+      # to 指向 overlays[].id
       to: { type: string, minLength: 1 }
       params: { type: object }
 
@@ -118,6 +117,8 @@ $defs:
     additionalProperties: false
     properties:
       type: { const: "closeModal" }
+      # 不填关当前层，填了关指定层
+      to: { type: string, minLength: 1 }
 
   actionConfirm:
     type: object
@@ -157,15 +158,3 @@ $defs:
     properties:
       type: { const: "navigate" }
       to: { type: string }
-
-  modalDef:
-    type: object
-    required: [children]
-    additionalProperties: false
-    properties:
-      title: { type: string }
-      width: { type: number, minimum: 1 }
-      props: { type: object }
-      children:
-        type: array
-        items: { $ref: "#/$defs/ldcNode" }

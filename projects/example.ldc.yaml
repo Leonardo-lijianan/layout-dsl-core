@@ -1,84 +1,169 @@
-dsl: layout-dsl-core
-version: "0.1.0"
-meta:
-  name: user-admin
-  title: 用户管理
-  description: 用户列表页示例
-layout: admin-default
-permissions:
-  - user:view
-  - user:edit
-  - user:disable
-state:
-  list:
+# projects/example.ldc.yaml
+# 新规则示例：layout(排版树) + overlays(浮层区) + state/actions/dicts/permissions
+dsl: layout-dsl-core            # 必填 const
+version: "1.0.0"                # 必填 语义化版本
+
+# ---------- meta ----------
+meta:                            # 必填；required:[name]，其余可选、additionalProperties:true
+  name: admin-default           # 必填
+  title: 管理后台 - 用户管理
+  description: 覆盖新规则全部字段的示例页面
+  author: Leonardo
+  tags: [admin, user, demo]
+  style:                        # 可选 任意对象
+    maxWidth: 1200
+    theme: light
+  extraNote: 自定义字段也允许    # additionalProperties:true 生效
+
+# ---------- permissions ----------
+permissions:                     # 可选 string[]
+  - user:read
+  - user:create
+  - user:update
+  - user:delete
+
+# ---------- state ----------
+state:                           # 可选；value 为 stateDef
+  list:                          # 表格数据源
     source: api.user.list
-    params:
-      page: $query.page
-      role: $query.role
-  form:
-    source: local
-    default:
-      name: ""
-      role: user
-      status: active
-components:
-  - id: filter1
-    type: FilterBar
-    props:
-      fields:
-        - { name: keyword, label: 关键词, widget: Input }
-        - { name: role, label: 角色, widget: Select, options: $dict.userRole }
-        - { name: status, label: 状态, widget: Select, options: $dict.userStatus }
-      actions: [Query, Reset]
-  - id: table1
-    type: Table
-    props:
-      bind: list
-      pagination: true
-      columns:
-        - { key: name, title: 姓名 }
-        - { key: role, title: 角色, render: Tag }
-        - { key: status, title: 状态, render: StatusBadge }
-      rowActions:
-        - { label: 编辑, action: openEdit, when: "perm('user:edit')" }
-        - { label: 停用, action: confirmDisable, when: "record.status=='active' && perm('user:disable')" }
-      emptyState:
-        text: 暂无用户
-        action: { label: 立即新增, action: openCreate }
-actions:
-  openCreate:
-    type: openModal
-    to: userEdit
-  openEdit:
-    type: openModal
-    to: userEdit
-    params: { id: $record.id }
-  confirmDisable:
-    type: confirm
-    message: "确认停用「{$record.name}」？"
-    onOk:
-      type: call
-      api: api.user.disable
-      params: { id: $record.id }
-      then: reload
-  submitEdit:
+    params: { pageSize: 20 }
+    default: []
+    lazy: false
+    autoLoad: true
+  detail:                        # 详情数据源（弹窗用）
+    source: api.user.detail
+    params: { id: "${row.id}" }
+    lazy: true
+    autoLoad: false
+  form:                          # 表单数据源
+    source: api.user.form
+    default: { name: "", phone: "" }
+
+# ---------- dicts ----------
+dicts:                           # 可选；每项 [{label,value,color}]
+  orderStatus:
+    - { label: 待付款, value: 0, color: orange }
+    - { label: 已付款, value: 1, color: green }
+    - { label: 已取消, value: 2, color: red }
+  gender:
+    - { label: 男, value: M }
+    - { label: 女, value: F }
+
+# ---------- actions ----------
+actions:                         # 可选；value 为 actionDef(oneOf 6 种)
+  doSearch:
     type: call
-    api: api.user.save
-    then: reload
-modals:
-  userEdit:
-    title: 编辑用户
-    width: 640
+    api: api.user.search
+    params: { kw: "${kw}" }
+    then: reloadList
+  reloadList:
+    type: reload
+    target: tb
+  goDetail:
+    type: navigate
+    to: /user/detail
+  confirmDelete:
+    type: confirm
+    message: 确认删除该条记录？
+    onOk: { type: call, api: api.user.delete }
+    onCancel: { type: closeModal }
+  openUserForm:
+    type: openModal
+    to: userForm                 # → overlays[].id
+    params: { id: "${row.id}" }
+  closeUserForm:
+    type: closeModal
+    to: userForm                 # 新增：指定关哪层
+
+# ---------- layout 排版树 ----------
+# 必填；单根 ldcNode，参与文档流
+layout:
+  id: page
+  type: Container
+  props:
+    layout: vertical
+  children:
+    - id: bar
+      type: FilterBar
+      props:
+        fields:
+          - { name: kw, label: 关键字, widget: input }
+          - { name: status, label: 状态, widget: select, dict: orderStatus }
+        actions:
+          - label: 新建
+            type: primary
+            action: { type: openModal, to: userForm }
+          - label: 查询
+            action: { type: call, api: api.user.search }
+    - id: tb
+      type: Table
+      props:
+        bind: list               # → state.list
+        columns:
+          - { key: name, label: 姓名 }
+          - { key: phone, label: 手机号 }
+          - { key: status, label: 状态, dict: orderStatus }
+          - key: act
+            label: 操作
+            actions:
+              - label: 查看
+                action: { type: openModal, to: userDetail }
+              - label: 编辑
+                action: { type: openModal, to: userForm, params: { id: "${row.id}" } }
+              - label: 删除
+                action: { type: confirm, message: 确认删除？, onOk: { type: call, api: api.user.delete } }
+      visible: true             # 可选 boolean
+    # slots 示例（ldcNode 可选字段）
+    - id: extra
+      type: Container
+      slots:
+        footer:
+          - id: tip
+            type: Text
+            props: { content: '共 {{total}} 条' }
+            visible: "state.list.length>0"   # 可选 string 表达式
+
+# ---------- overlays 浮层区 ----------
+# 可选；不挂文档流，按 id 引用。每项就是 ldcNode
+overlays:
+  - id: userDetail              # openModal.to 指向此 id
+    type: Modal
+    props:
+      title: 用户详情           # 旧 modalDef 的提权字段，现收进 props
+      width: 720
+      centered: true
+      maskClosable: false
     children:
-      - id: userEditForm
+      - id: d-main
+        type: Descriptions
+        props:
+          bind: detail
+          items:
+            - { key: name, label: 姓名 }
+            - { key: phone, label: 手机号 }
+            - { key: status, label: 状态, dict: orderStatus }
+
+  - id: userForm
+    type: Modal
+    props: { title: 编辑用户, width: 520 }
+    children:
+      - id: f-main
         type: Form
         props:
           bind: form
           layout: vertical
           fields:
-            - { name: name, label: 姓名, widget: Input, required: true }
-            - { name: role, label: 角色, widget: Select, required: true, options: $dict.userRole }
-            - { name: status, label: 状态, widget: Switch }
-          actions:
-            - { label: 取消, action: closeModal }
-            - { label: 保存, action: submitEdit }
+            - { name: name, label: 姓名, widget: input, required: true }
+            - { name: phone, label: 手机号, widget: input }
+            - { name: gender, label: 性别, widget: radio, dict: gender }
+
+  - id: filterDrawer
+    type: Drawer
+    props: { title: 高级筛选, width: 360, placement: right }
+    children:
+      - id: df
+        type: Form
+        props:
+          bind: advForm
+          fields:
+            - { name: date, label: 日期, widget: datePicker }
