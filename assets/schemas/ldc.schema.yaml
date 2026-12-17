@@ -2,7 +2,7 @@
 $id: "ldc:doc"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 type: object
-required: [dsl, version, meta, componentDefs]
+required: [dsl, version, meta, components]
 additionalProperties: false
 
 properties:
@@ -22,7 +22,7 @@ properties:
     type: object
     additionalProperties:
       $ref: "#/$defs/stateDef"
-  componentDefs:
+  components:
     type: array
     items:
       $ref: "#/$defs/ldcNode"

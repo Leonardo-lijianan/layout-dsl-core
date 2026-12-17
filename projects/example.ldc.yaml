@@ -1,5 +1,5 @@
-dsl: layout-dsl-core。。。
-version: "0.1.0?"
+dsl: layout-dsl-core
+version: "0.1.0"
 meta:
   name: user-admin
   title: 用户管理
@@ -21,7 +21,7 @@ state:
       name: ""
       role: user
       status: active
-componentDefs:
+components:
   - id: filter1
     type: FilterBar
     props:

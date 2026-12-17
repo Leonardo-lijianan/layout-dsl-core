@@ -37,7 +37,7 @@ export interface LdcDoc {
   state?: {
     [k: string]: StateDef
   }
-  componentDefs: LdcNode[]
+  components: LdcNode[]
   actions?: {
     [k: string]: ActionDef
   }
