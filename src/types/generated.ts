@@ -32,17 +32,14 @@ export interface LdcDoc {
   dsl: 'layout-dsl-core'
   version: string
   meta: LdcMeta
-  layout?: string
   permissions?: string[]
   state?: {
     [k: string]: StateDef
   }
-  components: LdcNode[]
+  layout: LdcNode
+  overlays?: LdcNode[]
   actions?: {
     [k: string]: ActionDef
-  }
-  modals?: {
-    [k: string]: ModalDef
   }
   dicts?: {
     [k: string]: {
@@ -94,6 +91,7 @@ export interface ActionOpenModal {
 }
 export interface ActionCloseModal {
   type: 'closeModal'
+  to?: string
 }
 export interface ActionConfirm {
   type: 'confirm'
@@ -116,13 +114,5 @@ export interface ActionReload {
 export interface ActionNavigate {
   type: 'navigate'
   to: string
-}
-export interface ModalDef {
-  title?: string
-  width?: number
-  props?: {
-    [k: string]: unknown
-  }
-  children: LdcNode[]
 }
 
