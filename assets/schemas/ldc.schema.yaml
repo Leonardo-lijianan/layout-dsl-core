@@ -1,0 +1,171 @@
+# schemas/ldc.schema.yaml
+$id: "ldc:doc"
+$schema: "https://json-schema.org/draft/2020-12/schema"
+type: object
+required: [dsl, version, meta, componentDefs]
+additionalProperties: false
+
+properties:
+  dsl:
+    const: "layout-dsl-core"
+  version:
+    type: string
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+  meta:
+    $ref: "#/$defs/ldcMeta"
+  layout:
+    type: string
+  permissions:
+    type: array
+    items: { type: string }
+  state:
+    type: object
+    additionalProperties:
+      $ref: "#/$defs/stateDef"
+  componentDefs:
+    type: array
+    items:
+      $ref: "#/$defs/ldcNode"
+  actions:
+    type: object
+    additionalProperties:
+      $ref: "#/$defs/actionDef"
+  modals:
+    type: object
+    additionalProperties:
+      $ref: "#/$defs/modalDef"
+  dicts:
+    type: object
+    additionalProperties:
+      type: array
+      items:
+        type: object
+        required: [label, value]
+        properties:
+          label: { type: string }
+          value: {}
+          color: { type: string }
+
+$defs:
+  ldcMeta:
+    type: object
+    required: [name]
+    additionalProperties: true
+    properties:
+      name: { type: string, minLength: 1 }
+      title: { type: string }
+      description: { type: string }
+      author: { type: string }
+      tags:
+        type: array
+        items: { type: string }
+      style:
+        type: object
+
+  ldcNode:
+    type: object
+    required: [id, type]
+    additionalProperties: false
+    properties:
+      id: { type: string, minLength: 1 }
+      type: { type: string, minLength: 1 }
+      props: { type: object }
+      children:
+        type: array
+        items: { $ref: "#/$defs/ldcNode" }
+      slots:
+        type: object
+        additionalProperties:
+          type: array
+          items: { $ref: "#/$defs/ldcNode" }
+      visible:
+        oneOf:
+          - { type: boolean }
+          - { type: string }
+
+  stateDef:
+    type: object
+    required: [source]
+    additionalProperties: false
+    properties:
+      source: { type: string, minLength: 1 }
+      params: { type: object }
+      default: {}
+      lazy: { type: boolean }
+      autoLoad: { type: boolean }
+
+  actionDef:
+    oneOf:
+      - { $ref: "#/$defs/actionOpenModal" }
+      - { $ref: "#/$defs/actionCloseModal" }
+      - { $ref: "#/$defs/actionConfirm" }
+      - { $ref: "#/$defs/actionCall" }
+      - { $ref: "#/$defs/actionReload" }
+      - { $ref: "#/$defs/actionNavigate" }
+
+  actionOpenModal:
+    type: object
+    required: [type, to]
+    additionalProperties: false
+    properties:
+      type: { const: "openModal" }
+      to: { type: string, minLength: 1 }
+      params: { type: object }
+
+  actionCloseModal:
+    type: object
+    required: [type]
+    additionalProperties: false
+    properties:
+      type: { const: "closeModal" }
+
+  actionConfirm:
+    type: object
+    required: [type, message]
+    additionalProperties: false
+    properties:
+      type: { const: "confirm" }
+      message: { type: string }
+      onOk: { $ref: "#/$defs/actionDef" }
+      onCancel: { $ref: "#/$defs/actionDef" }
+
+  actionCall:
+    type: object
+    required: [type, api]
+    additionalProperties: false
+    properties:
+      type: { const: "call" }
+      api: { type: string, minLength: 1 }
+      params: { type: object }
+      then:
+        oneOf:
+          - { type: string }
+          - { $ref: "#/$defs/actionDef" }
+
+  actionReload:
+    type: object
+    required: [type]
+    additionalProperties: false
+    properties:
+      type: { const: "reload" }
+      target: { type: string }
+
+  actionNavigate:
+    type: object
+    required: [type, to]
+    additionalProperties: false
+    properties:
+      type: { const: "navigate" }
+      to: { type: string }
+
+  modalDef:
+    type: object
+    required: [children]
+    additionalProperties: false
+    properties:
+      title: { type: string }
+      width: { type: number, minimum: 1 }
+      props: { type: object }
+      children:
+        type: array
+        items: { $ref: "#/$defs/ldcNode" }

@@ -1,0 +1,45 @@
+# schemas/common.yaml
+$id: "ldc:common"
+$defs:
+  length:
+    type: string
+    pattern: "^-?\\d+(\\.\\d+)?(px|em|rem|%)$" # 必须有单位！
+  color:
+    type: string
+    pattern: "^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+  style:
+    type: object
+    additionalProperties: false
+    properties:
+      background: { $ref: "#/$defs/color" }
+      color:      { $ref: "#/$defs/color" }
+      fontSize:   { $ref: "#/$defs/length" }
+      padding:    { $ref: "#/$defs/length" }
+      margin:     { $ref: "#/$defs/length" }
+      textAlign:  { type: string, enum: [left, center, right] }
+      display:    { type: string, enum: [block, inline, flex, none] }
+  actionRef:
+    oneOf:
+      - type: string          # 简写：Query / Reset
+      - type: object
+        required: [label, action]
+        properties:
+          label:  { type: string }
+          action: { type: string }
+          when:   { type: string }
+  field:
+    type: object
+    required: [name, label, widget]
+    properties:
+      name:   { type: string }
+      label:  { type: string }
+      widget: { type: string, enum: [Input, Select, Switch, DatePicker, Checkbox, Radio] }
+      required: { type: boolean }
+      options:  { type: string }
+  column:
+    type: object
+    required: [key, title]
+    properties:
+      key:    { type: string }
+      title:  { type: string }
+      render: { type: string, enum: [Tag, StatusBadge, Link] }

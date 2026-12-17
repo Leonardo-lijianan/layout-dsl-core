@@ -1,0 +1,617 @@
+# 复合组件 + 展示/操作类原子
+# 引用：ldc:common#/$defs/style, actionRef, field, column
+
+componentDefs:
+  - type: FilterBar
+    version: 1
+    label: FilterBar
+    category: 复合组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: false
+      style: true
+      bindable: true
+      slots: []
+      events: [onQuery, onReset]
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        fields:
+          type: array
+          default: []
+          items:
+            $ref: "ldc:common#/$defs/field"
+          x-ui:
+            group: 内容
+            widget: table
+            order: 1
+            label: 筛选字段
+            columns: [name, label, widget]
+        actions:
+          type: array
+          default: [Query, Reset]
+          items:
+            $ref: "ldc:common#/$defs/actionRef"
+          x-ui:
+            group: 内容
+            widget: tags
+            order: 2
+            label: 操作按钮
+            options: [Query, Reset, Create, Edit, View, Delete, Export, Custom]
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Table
+    version: 1
+    label: Table
+    category: 复合组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: true
+      slots: []
+      events: [onRowClick, onPageChange]
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        bind:
+          type: string
+          default: ""
+          x-ui:
+            group: 数据
+            widget: text
+            order: 1
+            label: 绑定数据源
+        columns:
+          type: array
+          default: []
+          items:
+            $ref: "ldc:common#/$defs/column"
+          x-ui:
+            group: 内容
+            widget: table
+            order: 2
+            label: 表格列
+            columns: [key, title, render]
+        rowActions:
+          type: array
+          default: []
+          items:
+            type: object
+            required: [label, action]
+            additionalProperties: false
+            properties:
+              label:
+                type: string
+              action:
+                type: string
+              when:
+                type: string
+          x-ui:
+            group: 内容
+            widget: table
+            order: 3
+            label: 行操作
+            columns: [label, action, when]
+        pagination:
+          type: boolean
+          default: true
+          x-ui:
+            group: 行为
+            widget: switch
+            order: 4
+            label: 分页
+        size:
+          type: string
+          enum: [small, middle, large]
+          x-ui:
+            group: 样式
+            widget: select
+            order: 5
+            label: 尺寸
+        rowKey:
+          type: string
+          x-ui:
+            group: 数据
+            widget: text
+            order: 6
+            label: 行主键 rowKey
+            placeholder: id
+        emptyState:
+          type: object
+          additionalProperties: false
+          properties:
+            text:
+              type: string
+              default: 暂无数据
+              x-ui:
+                group: 内容
+                widget: text
+                order: 1
+                label: 空态文案
+            action:
+              $ref: "ldc:common#/$defs/actionRef"
+          x-ui:
+            group: 内容
+            widget: group
+            order: 7
+            label: 空状态
+        loading:
+          type: boolean
+          default: false
+          x-ui:
+            group: 状态
+            widget: switch
+            order: 8
+            label: 加载中
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Modal
+    version: 1
+    label: Modal
+    category: 复合组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: [header, footer]
+      events: [onOk, onCancel]
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+          default: 弹窗
+          x-ui: { group: 内容, widget: text, order: 1, label: 标题 }
+        width:
+          type: number
+          default: 520
+          x-ui: { group: 布局, widget: number, order: 2, label: 宽度(px) }
+        centered:
+          type: boolean
+          default: false
+          x-ui: { group: 样式, widget: switch, order: 3, label: 垂直居中 }
+        maskClosable:
+          type: boolean
+          default: true
+          x-ui: { group: 行为, widget: switch, order: 4, label: 点遮罩关闭 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Descriptions
+    version: 1
+    label: Descriptions
+    category: 复合组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: false
+      style: true
+      bindable: true
+      slots: []
+      events: []
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        bind:
+          type: string
+          default: ""
+          x-ui: { group: 数据, widget: text, order: 1, label: 绑定数据源 }
+        columns:
+          type: array
+          default: []
+          items:
+            $ref: "ldc:common#/$defs/column"
+          x-ui:
+            group: 内容
+            widget: table
+            order: 2
+            label: 描述项
+            columns: [key, title, render]
+        column:
+          type: integer
+          minimum: 1
+          maximum: 4
+          default: 3
+          x-ui: { group: 布局, widget: number, order: 3, label: 列数 }
+        layout:
+          type: string
+          enum: [horizontal, vertical]
+          x-ui: { group: 布局, widget: select, order: 4, label: 排列 }
+        bordered:
+          type: boolean
+          default: false
+          x-ui: { group: 样式, widget: switch, order: 5, label: 带边框 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Steps
+    version: 1
+    label: Steps 步骤条
+    category: 复合组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events: [onChange]
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        current:
+          type: integer
+          minimum: 0
+          default: 0
+          x-ui: { group: 状态, widget: number, order: 1, label: 当前步骤 }
+        size:
+          type: string
+          enum: [small, default]
+          x-ui: { group: 样式, widget: select, order: 2, label: 尺寸 }
+        items:
+          type: array
+          default:
+            - title: 第一步
+            - title: 第二步
+            - title: 第三步
+          items:
+            type: object
+            required: [title]
+            additionalProperties: false
+            properties:
+              title:
+                type: string
+              description:
+                type: string
+          x-ui:
+            group: 内容
+            widget: table
+            order: 3
+            label: 步骤项
+            columns: [title, description]
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Tree
+    version: 1
+    label: Tree 树形控件
+    category: 复合组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: false
+      style: true
+      bindable: true
+      slots: []
+      events: [onSelect, onCheck]
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        bind:
+          type: string
+          default: ""
+          x-ui: { group: 数据, widget: text, order: 1, label: 绑定数据源 }
+        checkable:
+          type: boolean
+          default: false
+          x-ui: { group: 行为, widget: switch, order: 2, label: 可勾选 }
+        showLine:
+          type: boolean
+          default: false
+          x-ui: { group: 样式, widget: switch, order: 3, label: 连接线 }
+        showIcon:
+          type: boolean
+          default: true
+          x-ui: { group: 样式, widget: switch, order: 4, label: 显示图标 }
+        defaultExpandAll:
+          type: boolean
+          default: false
+          x-ui: { group: 行为, widget: switch, order: 5, label: 默认展开全部 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  # ===== 展示/操作类原子 =====
+
+  - type: Button
+    version: 1
+    label: Button 按钮
+    category: 原子组件
+    capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [onClick] }
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        label:
+          type: string
+          default: 按钮
+          x-ui: { group: 内容, widget: text, order: 1, label: 按钮文案, placeholder: 按钮 }
+        type:
+          type: string
+          enum: [default, primary, dashed, text, link]
+          default: default
+          x-ui: { group: 样式, widget: select, order: 2, label: 类型 }
+        size:
+          type: string
+          enum: [small, middle, large]
+          default: middle
+          x-ui: { group: 样式, widget: select, order: 3, label: 尺寸 }
+        block:
+          type: boolean
+          default: false
+          x-ui: { group: 样式, widget: switch, order: 4, label: 块级按钮 }
+        danger:
+          type: boolean
+          default: false
+          x-ui: { group: 样式, widget: switch, order: 5, label: 危险按钮 }
+        loading:
+          type: boolean
+          default: false
+          x-ui: { group: 状态, widget: switch, order: 6, label: 加载中 }
+        disabled:
+          type: boolean
+          default: false
+          x-ui: { group: 状态, widget: switch, order: 7, label: 禁用 }
+        onClick:
+          type: string
+          x-ui: { group: 事件, widget: text, order: 8, label: 点击动作 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Tag
+    version: 1
+    label: Tag 标签
+    category: 原子组件
+    capabilities: { container: false, layout: false, atomic: true, style: true, bindable: true, slots: [], events: [onClose] }
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        label:
+          type: string
+          default: 标签
+          x-ui: { group: 内容, widget: text, order: 1, label: 文案 }
+        color:
+          type: string
+          enum: ["", blue, green, red, orange, purple, gold, cyan]
+          default: blue
+          x-ui: { group: 样式, widget: select, order: 2, label: 预设色 }
+        closable:
+          type: boolean
+          default: false
+          x-ui: { group: 行为, widget: switch, order: 3, label: 可关闭 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Avatar
+    version: 1
+    label: Avatar 头像
+    category: 原子组件
+    capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [] }
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        text:
+          type: string
+          default: U
+          x-ui: { group: 内容, widget: text, order: 1, label: 文字, placeholder: U }
+        imageUrl:
+          type: string
+          x-ui: { group: 内容, widget: text, order: 2, label: 图片地址, placeholder: "https://（留空则显示文字头像）" }
+        size:
+          type: string
+          enum: [small, default, large]
+          default: default
+          x-ui: { group: 样式, widget: select, order: 3, label: 尺寸 }
+        shape:
+          type: string
+          enum: [circle, square]
+          x-ui: { group: 样式, widget: select, order: 4, label: 形状 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Badge
+    version: 1
+    label: Badge 徽标
+    category: 原子组件
+    capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [] }
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        text:
+          type: string
+          default: "99+"
+          x-ui: { group: 内容, widget: text, order: 1, label: 文案 }
+        status:
+          type: string
+          enum: ["", success, processing, default, error, warning]
+          default: ""
+          x-ui: { group: 样式, widget: select, order: 2, label: 状态点 }
+        dot:
+          type: boolean
+          default: false
+          x-ui: { group: 样式, widget: switch, order: 3, label: 小红点 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Alert
+    version: 1
+    label: Alert 警告提示
+    category: 原子组件
+    capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [onClose] }
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+          default: 提示
+          x-ui: { group: 内容, widget: text, order: 1, label: 标题 }
+        message:
+          type: string
+          x-ui: { group: 内容, widget: text, order: 2, label: 内容 }
+        type:
+          type: string
+          enum: [success, info, warning, error]
+          default: info
+          x-ui: { group: 样式, widget: select, order: 3, label: 类型 }
+        showIcon:
+          type: boolean
+          default: true
+          x-ui: { group: 样式, widget: switch, order: 4, label: 显示图标 }
+        closable:
+          type: boolean
+          default: false
+          x-ui: { group: 行为, widget: switch, order: 5, label: 可关闭 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Progress
+    version: 1
+    label: Progress 进度条
+    category: 原子组件
+    capabilities: { container: false, layout: false, atomic: true, style: true, bindable: true, slots: [], events: [] }
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        percent:
+          type: number
+          minimum: 0
+          maximum: 100
+          default: 60
+          x-ui: { group: 数据, widget: number, order: 1, label: 百分比 }
+        status:
+          type: string
+          enum: ["", success, exception, active]
+          default: active
+          x-ui: { group: 样式, widget: select, order: 2, label: 状态 }
+        showInfo:
+          type: boolean
+          default: true
+          x-ui: { group: 样式, widget: switch, order: 3, label: 显示数值 }
+        size:
+          type: string
+          enum: [small, default, large]
+          x-ui: { group: 样式, widget: select, order: 4, label: 尺寸 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Image
+    version: 1
+    label: Image 图片
+    category: 原子组件
+    capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [] }
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        src:
+          type: string
+          default: ""
+          x-ui: { group: 内容, widget: text, order: 1, label: 图片地址 }
+        alt:
+          type: string
+          default: ""
+          x-ui: { group: 内容, widget: text, order: 2, label: 替代文本 }
+        width:
+          type: number
+          minimum: 1
+          default: 120
+          x-ui: { group: 布局, widget: number, order: 3, label: 宽度 }
+        preview:
+          type: boolean
+          default: true
+          x-ui: { group: 行为, widget: switch, order: 4, label: 可预览 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Statistic
+    version: 1
+    label: Statistic 统计数值
+    category: 原子组件
+    capabilities: { container: false, layout: false, atomic: true, style: true, bindable: true, slots: [], events: [] }
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+          default: 总数
+          x-ui: { group: 内容, widget: text, order: 1, label: 标题 }
+        value:
+          type: number
+          default: 0
+          x-ui: { group: 数据, widget: number, order: 2, label: 数值 }
+        precision:
+          type: integer
+          minimum: 0
+          maximum: 6
+          default: 0
+          x-ui: { group: 数据, widget: number, order: 3, label: 小数位 }
+        prefix:
+          type: string
+          x-ui: { group: 内容, widget: text, order: 4, label: 前缀 }
+        suffix:
+          type: string
+          x-ui: { group: 内容, widget: text, order: 5, label: 后缀 }
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Typography
+    version: 1
+    label: Typography 排版
+    category: 原子组件
+    capabilities: { container: false, layout: false, atomic: true, style: true, bindable: false, slots: [], events: [] }
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        text:
+          type: string
+          default: 文本内容
+          x-ui: { group: 内容, widget: text, order: 1, label: 文本内容 }
+        variant:
+          type: string
+          enum: [text, title, paragraph, link]
+          default: text
+          x-ui: { group: 样式, widget: select, order: 2, label: 类型 }
+        strong:
+          type: boolean
+          default: false
+          x-ui: { group: 样式, widget: switch, order: 3, label: 加粗 }
+        italic:
+          type: boolean
+          default: false
+          x-ui: { group: 样式, widget: switch, order: 4, label: 斜体 }
+        style:
+          $ref: "ldc:common#/$defs/style"

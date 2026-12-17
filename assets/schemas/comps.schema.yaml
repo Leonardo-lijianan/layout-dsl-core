@@ -1,0 +1,113 @@
+# schemas/comps.schema.yaml
+$id: "ldc:component-defs"
+$schema: "https://json-schema.org/draft/2020-12/schema"
+type: object
+required: [componentDefs]
+additionalProperties: false
+
+properties:
+  componentDefs:
+    type: array
+    items:
+      $ref: "#/$defs/componentDef"
+
+$defs:
+  componentDef:
+    type: object
+    required: [type, version, label, category, capabilities, props]
+    additionalProperties: false
+    properties:
+      type:     { type: string, pattern: "^[A-Z][A-Za-z0-9]*$" }
+      version:  { type: integer, minimum: 1 }
+      label:    { type: string }
+      category: { type: string }
+      icon:     { type: string }
+      capabilities:
+        type: object
+        additionalProperties: false
+        properties:
+          container: { type: boolean }
+          layout:    { type: boolean }
+          atomic:    { type: boolean }
+          style:     { type: boolean }
+          bindable:  { type: boolean }
+          slots:     { type: array, items: { type: string } }
+          events:    { type: array, items: { type: string } }
+      defaults:
+        type: object
+      props:
+        $ref: "#/$defs/propObjectSchema"
+
+  # additionalProperties 关键字：既可以是布尔值，也可以是子 schema 节点
+  additionalPropertiesSchema:
+    oneOf:
+      - { type: boolean }
+      - { $ref: "#/$defs/propNode" }
+
+  # 约束“顶层 props 必须是 object schema”
+  propObjectSchema:
+    type: object
+    required: [type, properties]
+    properties:
+      type: { const: "object" }
+      properties:
+        type: object
+        additionalProperties:
+          $ref: "#/$defs/propNode"
+      required:
+        type: array
+        items: { type: string }
+      additionalProperties:
+        $ref: "#/$defs/additionalPropertiesSchema"
+    additionalProperties: true   # 放行 $ref / allOf 等其他 schema 关键字
+
+  # 递归描述任意层级的属性 schema 节点
+  propNode:
+    type: object
+    properties:
+      type:
+        oneOf:
+          - type: string
+            enum: [string, number, integer, boolean, object, array, "null"]
+          - type: array
+            items: { type: string }
+      enum:     { type: array }
+      default:  {}
+      minimum:  { type: number }
+      maximum:  { type: number }
+      minItems: { type: integer, minimum: 0 }
+      maxItems: { type: integer, minimum: 0 }
+      pattern:  { type: string }
+      items:
+        oneOf:
+          - { $ref: "#/$defs/propNode" }
+          - { type: array, items: { $ref: "#/$defs/propNode" } }
+      properties:
+        type: object
+        additionalProperties:
+          $ref: "#/$defs/propNode"
+      required:
+        type: array
+        items: { type: string }
+      additionalProperties:
+        $ref: "#/$defs/additionalPropertiesSchema"
+      $ref:
+        type: string
+        pattern: "^[A-Za-z0-9_.:-]+#"
+      x-ui:
+        $ref: "#/$defs/xui"
+    additionalProperties: true   # 未知标准关键字先放行，避免误伤
+
+  xui:
+    type: object
+    additionalProperties: false
+    properties:
+      group:       { type: string }
+      widget:      { type: string }
+      order:       { type: number }
+      label:       { type: string }
+      placeholder: { type: string }
+      columns:     { type: array, items: { type: string } }
+      options:     { type: array }
+      help:        { type: string }
+      visibleWhen: { type: object }

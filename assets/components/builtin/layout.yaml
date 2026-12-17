@@ -1,0 +1,438 @@
+# 排版组件 + 布局原子
+# 引用：ldc:common#/$defs/style
+
+componentDefs:
+  - type: Grid
+    version: 1
+    label: Grid 栅格
+    category: 排版组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        columns:
+          type: integer
+          minimum: 1
+          maximum: 4
+          default: 2
+          x-ui:
+            group: 布局
+            widget: number
+            order: 1
+            label: 列数(1-4)
+        gutter:
+          type: string
+          x-ui:
+            group: 布局
+            widget: text
+            order: 2
+            label: 间距 gutter
+            placeholder: "如 16 或 16,24"
+        justify:
+          type: string
+          enum: [flex-start, center, flex-end, space-between, space-around, space-evenly]
+          x-ui:
+            group: 布局
+            widget: select
+            order: 3
+            label: 主轴对齐
+        align:
+          type: string
+          enum: [stretch, flex-start, center, flex-end, baseline]
+          x-ui:
+            group: 布局
+            widget: select
+            order: 4
+            label: 交叉轴对齐
+        wrap:
+          type: boolean
+          default: true
+          x-ui:
+            group: 布局
+            widget: switch
+            order: 5
+            label: 自动换行
+        direction:
+          type: string
+          enum: [row, column]
+          x-ui:
+            group: 布局
+            widget: select
+            order: 6
+            label: 布局方向
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Card
+    version: 1
+    label: Card 卡片
+    category: 排版组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+          default: 卡片
+          x-ui:
+            group: 内容
+            widget: text
+            order: 1
+            label: 卡片标题
+        bordered:
+          type: boolean
+          default: true
+          x-ui:
+            group: 样式
+            widget: switch
+            order: 2
+            label: 显示边框
+        shadow:
+          type: boolean
+          default: false
+          x-ui:
+            group: 样式
+            widget: switch
+            order: 3
+            label: 卡片阴影
+        hoverable:
+          type: boolean
+          default: false
+          x-ui:
+            group: 样式
+            widget: switch
+            order: 4
+            label: 可悬浮
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Row
+    version: 1
+    label: Row 横向
+    category: 排版组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        gutter:
+          type: string
+          x-ui:
+            group: 布局
+            widget: text
+            order: 1
+            label: 间距 gutter
+            placeholder: "如 16 或 16,24"
+        justify:
+          type: string
+          enum: [flex-start, center, flex-end, space-between, space-around, space-evenly]
+          x-ui:
+            group: 布局
+            widget: select
+            order: 2
+            label: 主轴对齐
+        align:
+          type: string
+          enum: [stretch, flex-start, center, flex-end, baseline]
+          x-ui:
+            group: 布局
+            widget: select
+            order: 3
+            label: 交叉轴对齐
+        wrap:
+          type: boolean
+          default: true
+          x-ui:
+            group: 布局
+            widget: switch
+            order: 4
+            label: 自动换行
+        direction:
+          type: string
+          enum: [row, column]
+          x-ui:
+            group: 布局
+            widget: select
+            order: 5
+            label: 布局方向
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Col
+    version: 1
+    label: Col 列(1-12)
+    category: 排版组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        span:
+          type: integer
+          minimum: 1
+          maximum: 12
+          default: 6
+          x-ui:
+            group: 栅格
+            widget: number
+            order: 1
+            label: 栅格跨度(1-12)
+        offset:
+          type: integer
+          minimum: 0
+          maximum: 11
+          default: 0
+          x-ui:
+            group: 栅格
+            widget: number
+            order: 2
+            label: 偏移 offset
+        order:
+          type: integer
+          default: 0
+          x-ui:
+            group: 栅格
+            widget: number
+            order: 3
+            label: 排序 order
+        xs:
+          type: integer
+          minimum: 0
+          maximum: 12
+          x-ui:
+            group: 响应式
+            widget: number
+            order: 4
+            label: 响应式 xs
+        sm:
+          type: integer
+          minimum: 0
+          maximum: 12
+          x-ui:
+            group: 响应式
+            widget: number
+            order: 5
+            label: 响应式 sm
+        md:
+          type: integer
+          minimum: 0
+          maximum: 12
+          x-ui:
+            group: 响应式
+            widget: number
+            order: 6
+            label: 响应式 md
+        lg:
+          type: integer
+          minimum: 0
+          maximum: 12
+          x-ui:
+            group: 响应式
+            widget: number
+            order: 7
+            label: 响应式 lg
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Space
+    version: 1
+    label: Space 间距
+    category: 排版组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        size:
+          type: string
+          x-ui:
+            group: 布局
+            widget: text
+            order: 1
+            label: 间距
+            placeholder: "small / middle / large / 24"
+        gutter:
+          type: string
+          x-ui:
+            group: 布局
+            widget: text
+            order: 2
+            label: 间距 gutter
+            placeholder: "如 16 或 16,24"
+        justify:
+          type: string
+          enum: [flex-start, center, flex-end, space-between, space-around, space-evenly]
+          x-ui:
+            group: 布局
+            widget: select
+            order: 3
+            label: 主轴对齐
+        align:
+          type: string
+          enum: [stretch, flex-start, center, flex-end, baseline]
+          x-ui:
+            group: 布局
+            widget: select
+            order: 4
+            label: 交叉轴对齐
+        wrap:
+          type: boolean
+          default: true
+          x-ui:
+            group: 布局
+            widget: switch
+            order: 5
+            label: 自动换行
+        direction:
+          type: string
+          enum: [row, column]
+          x-ui:
+            group: 布局
+            widget: select
+            order: 6
+            label: 布局方向
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Divider
+    version: 1
+    label: Divider 分割线
+    category: 布局原子
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        orientation:
+          type: string
+          enum: [left, center, right]
+          x-ui:
+            group: 内容
+            widget: select
+            order: 1
+            label: 文案位置
+        dashed:
+          type: boolean
+          default: false
+          x-ui:
+            group: 样式
+            widget: switch
+            order: 2
+            label: 虚线
+        title:
+          type: string
+          x-ui:
+            group: 内容
+            widget: text
+            order: 3
+            label: 文案
+        style:
+          $ref: "ldc:common#/$defs/style"
+
+  - type: Tabs
+    version: 1
+    label: Tabs
+    category: 布局原子
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: [tab]
+      events: [onChange]
+    defaults:
+      slots:
+        tab: []
+    props:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          default:
+            - key: tab1
+              label: 标签一
+          items:
+            type: object
+            required: [key, label]
+            additionalProperties: false
+            properties:
+              key:
+                type: string
+              label:
+                type: string
+              disabled:
+                type: boolean
+          x-ui:
+            group: 内容
+            widget: table
+            order: 1
+            label: 标签页
+            columns: [key, label, disabled]
+        activeKey:
+          type: string
+          x-ui:
+            group: 状态
+            widget: text
+            order: 2
+            label: 当前标签 key
+        onChange:
+          type: string
+          x-ui:
+            group: 事件
+            widget: text
+            order: 3
+            label: 切换回调动作
+        style:
+          $ref: "ldc:common#/$defs/style"

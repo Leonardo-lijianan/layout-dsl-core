@@ -1,0 +1,84 @@
+dsl: layout-dsl-core
+version: "0.1.0"
+meta:
+  name: user-admin
+  title: 用户管理
+  description: 用户列表页示例
+layout: admin-default
+permissions:
+  - user:view
+  - user:edit
+  - user:disable
+state:
+  list:
+    source: api.user.list
+    params:
+      page: $query.page
+      role: $query.role
+  form:
+    source: local
+    default:
+      name: ""
+      role: user
+      status: active
+componentDefs:
+  - id: filter1
+    type: FilterBar
+    props:
+      fields:
+        - { name: keyword, label: 关键词, widget: Input }
+        - { name: role, label: 角色, widget: Select, options: $dict.userRole }
+        - { name: status, label: 状态, widget: Select, options: $dict.userStatus }
+      actions: [Query, Reset]
+  - id: table1
+    type: Table
+    props:
+      bind: list
+      pagination: true
+      columns:
+        - { key: name, title: 姓名 }
+        - { key: role, title: 角色, render: Tag }
+        - { key: status, title: 状态, render: StatusBadge }
+      rowActions:
+        - { label: 编辑, action: openEdit, when: "perm('user:edit')" }
+        - { label: 停用, action: confirmDisable, when: "record.status=='active' && perm('user:disable')" }
+      emptyState:
+        text: 暂无用户
+        action: { label: 立即新增, action: openCreate }
+actions:
+  openCreate:
+    type: openModal
+    to: userEdit
+  openEdit:
+    type: openModal
+    to: userEdit
+    params: { id: $record.id }
+  confirmDisable:
+    type: confirm
+    message: "确认停用「{$record.name}」？"
+    onOk:
+      type: call
+      api: api.user.disable
+      params: { id: $record.id }
+      then: reload
+  submitEdit:
+    type: call
+    api: api.user.save
+    then: reload
+modals:
+  userEdit:
+    title: 编辑用户
+    width: 640
+    children:
+      - id: userEditForm
+        type: Form
+        props:
+          bind: form
+          layout: vertical
+          fields:
+            - { name: name, label: 姓名, widget: Input, required: true }
+            - { name: role, label: 角色, widget: Select, required: true, options: $dict.userRole }
+            - { name: status, label: 状态, widget: Switch }
+          actions:
+            - { label: 取消, action: closeModal }
+            - { label: 保存, action: submitEdit }
