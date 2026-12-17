@@ -1,7 +1,7 @@
 // Ajv2020会自动注册$schema: "https://json-schema.org/draft/2020-12/schema"
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { ValidateFunction } from 'ajv';
-import { getYamlValidateErrorDetail, loadLdcCompsDefFile, loadAnySchemaFile } from './utils.js';
+import { getYamlValidateErrorDetail, loadAnySchemaFile, loadLdcCompDefsFile, loadLdcDocFile } from './utils.js';
 
 const ajv = new Ajv2020({ allErrors: true });
 // 声明自定义 UI 注解关键字，避免 strict mode 报 unknown keyword
@@ -13,9 +13,9 @@ const compsDefSchemaBundle = await loadAnySchemaFile('assets/schemas/comps.schem
 const validateCompsDef = ajv.compile(compsDefSchemaBundle.value);
 
 const ldcSchemaBundle = await loadAnySchemaFile('assets/schemas/ldc.schema.yaml');
-const validateldc = ajv.compile(ldcSchemaBundle.value);
+const validateLdc = ajv.compile(ldcSchemaBundle.value);
 
-const ldcProjectBundle = '';
+
 
 const COMPS_YAML_FILE_PATHS: string[] = [
   'assets/components/builtin/layout.yaml',
@@ -28,7 +28,7 @@ const propSchemaMap = new Map<string, ValidateFunction>();
 for (const filePath of COMPS_YAML_FILE_PATHS) {
   // 导入真正的components文件并转成js原生对象
   console.log(`校验 ${filePath}:`);
-  const bundle = await loadLdcCompsDefFile(filePath);
+  const bundle = await loadLdcCompDefsFile(filePath);
 
   // 验证
   if (validateCompsDef(bundle.value)) {
@@ -41,4 +41,20 @@ for (const filePath of COMPS_YAML_FILE_PATHS) {
     const errs: string = getYamlValidateErrorDetail(validateCompsDef.errors, bundle.doc, bundle.source);
     console.error(errs);
   }
+}
+
+
+// ========================================
+
+const projectFilePath: string = 'projects/example.ldc.yaml';
+
+const ldcDocBundle = await loadLdcDocFile(projectFilePath);
+
+// 验证ldcDoc
+console.log(`校验 ${projectFilePath}:`);
+if (validateLdc(ldcDocBundle.value)) {
+  console.log('数据校验通过');
+} else {
+  const errs: string = getYamlValidateErrorDetail(validateCompsDef.errors, ldcDocBundle.doc, ldcDocBundle.source);
+  console.error(errs);
 }

@@ -3,8 +3,8 @@ import { type YamlDocument } from './types/yaml.add.js';
 import { isNode } from './guards.js';
 import { readFile } from 'node:fs/promises';
 import { parseDocument } from 'yaml';
-import type { LoadedYamlBundle, LoadedAnySchemaBundle, LoadedLdcCompDefsBundle } from './types/yaml.add.js';
-import type { LdcComponentDefs } from './types/generated.js';
+import type { LoadedYamlBundle, LoadedAnySchemaBundle, LoadedLdcCompDefsBundle, LoadedLdcDocBundle } from './types/yaml.add.js';
+import type { LdcComponentDefs, LdcDoc } from './types/generated.js';
 
 // 从字符偏移量算行号（返回从1开始的行号）（不依赖库方法，自己算更稳）
 function getYamlLine(source: string, offset: number): number {
@@ -24,19 +24,6 @@ function getContext(source: string, line: number, context = 2): string {
     result += `${marker}${i + 1}: ${lines[i]}\n`;
   }
   return result;
-}
-
-// 沿路径找节点（复用）
-function getNodeAtPath(node: unknown, segments: string[]): unknown {
-  let current: unknown = node;
-  for (const key of segments) {
-    if (isNode(current)) {
-      current = current.get?.(key) ?? (current as Record<string, unknown>)[key];
-    } else {
-      return undefined;
-    }
-  }
-  return current;
 }
 
 function formatAjvError(err: ErrorObject): string {
@@ -155,8 +142,12 @@ async function loadAnySchemaFile(filePath: string): Promise<LoadedAnySchemaBundl
   return loadYamlFile<AnySchema>(filePath);
 }
 
-async function loadLdcCompsDefFile(filePath: string): Promise<LoadedLdcCompDefsBundle> {
+async function loadLdcCompDefsFile(filePath: string): Promise<LoadedLdcCompDefsBundle> {
   return loadYamlFile<LdcComponentDefs>(filePath);
 }
 
-export { getYamlLine, getYamlValidateErrorDetail, loadYamlFile, loadAnySchemaFile, loadLdcCompsDefFile };
+async function loadLdcDocFile(filePath: string): Promise<LoadedLdcDocBundle> {
+  return loadYamlFile<LdcDoc>(filePath);
+}
+
+export { getYamlLine, getYamlValidateErrorDetail, loadYamlFile, loadAnySchemaFile, loadLdcCompDefsFile, loadLdcDocFile };
