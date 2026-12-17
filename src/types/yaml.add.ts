@@ -11,8 +11,15 @@ interface LoadedYamlBundle<T> {
   value: T
 };
 
+interface ValidateCtx {
+  doc: YamlDocument,
+  source: string,
+  path: string        // 当前节点在文档中的路径，如 /layout/children/0
+};
+
 type LoadedAnySchemaBundle = LoadedYamlBundle<AnySchema>;
 type LoadedLdcCompDefsBundle = LoadedYamlBundle<LdcComponentDefs>;
 type LoadedLdcDocBundle = LoadedYamlBundle<LdcDoc>;
 
 export type { YamlDocument, LoadedYamlBundle, LoadedAnySchemaBundle, LoadedLdcCompDefsBundle, LoadedLdcDocBundle };
+export type { ValidateCtx };

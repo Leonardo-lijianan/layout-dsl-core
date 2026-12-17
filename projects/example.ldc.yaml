@@ -79,9 +79,9 @@ actions:                         # 可选；value 为 actionDef(oneOf 6 种)
 # 必填；单根 ldcNode，参与文档流
 layout:
   id: page
-  type: Container
+  type: Row
   props:
-    layout: vertical
+    {}
   children:
     - id: bar
       type: FilterBar

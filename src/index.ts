@@ -2,6 +2,8 @@
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { ValidateFunction } from 'ajv';
 import { getYamlValidateErrorDetail, loadAnySchemaFile, loadLdcCompDefsFile, loadLdcDocFile } from './utils.js';
+import type { JsonObject } from './types/generated.js';
+import type { ValidateCtx } from './types/yaml.add.js';
 
 const ajv = new Ajv2020({ allErrors: true });
 // 声明自定义 UI 注解关键字，避免 strict mode 报 unknown keyword
@@ -23,7 +25,7 @@ const COMPS_YAML_FILE_PATHS: string[] = [
   'assets/components/builtin/composite.yaml'
 ];
 
-const propSchemaMap = new Map<string, ValidateFunction>();
+const propsSchemaMap = new Map<string, ValidateFunction>();
 
 for (const filePath of COMPS_YAML_FILE_PATHS) {
   // 导入真正的components文件并转成js原生对象
@@ -32,10 +34,11 @@ for (const filePath of COMPS_YAML_FILE_PATHS) {
 
   // 验证
   if (validateCompsDef(bundle.value)) {
-    console.log('数据校验通过');
-    for (const comp of bundle.value.componentDefs) {
-      const validatePropParticle = ajv.compile(comp.propsSchema);
-      propSchemaMap.set(comp.type, validatePropParticle);
+    console.log('validateCompsDef校验通过');
+    for (const compDef of bundle.value.componentDefs) {
+      const validatePropsParticle = ajv.compile(compDef.propsSchema);
+      propsSchemaMap.set(compDef.type, validatePropsParticle);
+      console.log(`type: ${compDef.type}`);
     }
   } else {
     const errs: string = getYamlValidateErrorDetail(validateCompsDef.errors, bundle.doc, bundle.source);
@@ -50,15 +53,37 @@ const projectFilePath: string = 'projects/example.ldc.yaml';
 
 const ldcDocBundle = await loadLdcDocFile(projectFilePath);
 
-
+function validateProps(type: string, props: JsonObject | undefined, ctx: ValidateCtx) {
+  const validate = propsSchemaMap.get(type);
+  if (!validate) {
+    console.error(` [X] component类型${type}不存在！`);
+    return;
+  }
+  if (validate(props)) {
+    console.log('validateProps校验通过');
+  } else {
+    // 关键：把 props 内的相对路径拼成文档绝对路径
+    const errs: string = getYamlValidateErrorDetail(
+      validate.errors!.map(e => ({ ...e, instancePath: `${ctx.path}/props${e.instancePath}` })),
+      ctx.doc, ctx.source
+    )
+    console.error(errs);
+  }
+}
 
 // 验证ldcDoc
 console.log(`校验 ${projectFilePath}:`);
 if (validateLdc(ldcDocBundle.value)) {
-  console.log('数据校验通过');
+  console.log('validateLdc校验通过');
   // validateProps()
   // ldcDocBundle.value.layout.props
   // ldcDocBundle.value.layout.children
+  const ctx: ValidateCtx = {
+    doc: ldcDocBundle.doc,
+    source: ldcDocBundle.source,
+    path: '/layout'
+  };
+  validateProps(ldcDocBundle.value.layout.type, ldcDocBundle.value.layout.props, ctx);
 } else {
   const errs: string = getYamlValidateErrorDetail(validateLdc.errors, ldcDocBundle.doc, ldcDocBundle.source);
   console.error(errs);
