@@ -85,7 +85,7 @@ layout:
   children:
     - id: bar
       type: FilterBar
-      props:
+      props6:
         fields:
           - { name: kw, label: 关键字, widget: input }
           - { name: status, label: 状态, widget: select, dict: orderStatus }

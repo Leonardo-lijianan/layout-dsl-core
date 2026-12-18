@@ -30,4 +30,8 @@ alias(['minLength', 'maxLength'], HINT.len);
 alias(['minItems', 'maxItems'], HINT.arrLen);
 alias(['minProperties', 'maxProperties'], HINT.propLen);
 
-export { KEYWORD_HINT };
+// ============
+
+const CONTEXT_LINES: number  = 2;
+
+export { KEYWORD_HINT, CONTEXT_LINES };

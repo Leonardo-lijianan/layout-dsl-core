@@ -1,7 +1,7 @@
 // Ajv2020会自动注册$schema: "https://json-schema.org/draft/2020-12/schema"
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { ValidateFunction } from 'ajv';
-import { renderAjvErrors } from './validate/render.js';
+import { renderAjvErrors, type LocatedError } from './validate/render.js';
 import { loadAnySchemaFile, loadLdcCompDefsFile, loadLdcDocFile } from './loader.js';
 import type { JsonObject } from './types/generated.js';
 import type { ValidateCtx } from './validate/ctx.js';
@@ -54,11 +54,11 @@ const projectFilePath: string = 'projects/example.ldc.yaml';
 
 const ldcDocBundle = await loadLdcDocFile(projectFilePath);
 
-function validateProps(type: string, props: JsonObject | undefined, ctx: ValidateCtx) {
+function validateProps(type: string, props: JsonObject | undefined, ctx: ValidateCtx)/* : LocatedError */ {
   const validate = propsSchemaMap.get(type);
   if (!validate) {
     console.error(` [X] component类型${type}不存在！`);
-    return;
+    return ;
   }
   if (validate(props)) {
     console.log('validateProps校验通过');
@@ -67,7 +67,7 @@ function validateProps(type: string, props: JsonObject | undefined, ctx: Validat
     const errs: string = renderAjvErrors(
       validate.errors!.map(e => ({ ...e, instancePath: `${ctx.path}/props${e.instancePath}` })),
       ctx.doc, ctx.source
-    )
+    );
     console.error(errs);
   }
 }
