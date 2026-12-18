@@ -1,9 +1,10 @@
 // Ajv2020会自动注册$schema: "https://json-schema.org/draft/2020-12/schema"
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { ValidateFunction } from 'ajv';
-import { getYamlValidateErrorDetail, loadAnySchemaFile, loadLdcCompDefsFile, loadLdcDocFile } from './utils.js';
+import { renderAjvErrors } from './validate/render.js';
+import { loadAnySchemaFile, loadLdcCompDefsFile, loadLdcDocFile } from './loader.js';
 import type { JsonObject } from './types/generated.js';
-import type { ValidateCtx } from './types/yaml.add.js';
+import type { ValidateCtx } from './validate/ctx.js';
 
 const ajv = new Ajv2020({ allErrors: true });
 // 声明自定义 UI 注解关键字，避免 strict mode 报 unknown keyword
@@ -41,7 +42,7 @@ for (const filePath of COMPS_YAML_FILE_PATHS) {
       console.log(`type: ${compDef.type}`);
     }
   } else {
-    const errs: string = getYamlValidateErrorDetail(validateCompsDef.errors, bundle.doc, bundle.source);
+    const errs: string = renderAjvErrors(validateCompsDef.errors, bundle.doc, bundle.source);
     console.error(errs);
   }
 }
@@ -63,7 +64,7 @@ function validateProps(type: string, props: JsonObject | undefined, ctx: Validat
     console.log('validateProps校验通过');
   } else {
     // 关键：把 props 内的相对路径拼成文档绝对路径
-    const errs: string = getYamlValidateErrorDetail(
+    const errs: string = renderAjvErrors(
       validate.errors!.map(e => ({ ...e, instancePath: `${ctx.path}/props${e.instancePath}` })),
       ctx.doc, ctx.source
     )
@@ -85,6 +86,6 @@ if (validateLdc(ldcDocBundle.value)) {
   };
   validateProps(ldcDocBundle.value.layout.type, ldcDocBundle.value.layout.props, ctx);
 } else {
-  const errs: string = getYamlValidateErrorDetail(validateLdc.errors, ldcDocBundle.doc, ldcDocBundle.source);
+  const errs: string = renderAjvErrors(validateLdc.errors, ldcDocBundle.doc, ldcDocBundle.source);
   console.error(errs);
 }
