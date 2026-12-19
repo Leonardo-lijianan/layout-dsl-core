@@ -109,7 +109,7 @@ export const errDictNotFound = (path: string, dict: string) =>
 
 ```ts
 // src/validate/check-refs.ts
-export function checkRefs(doc: LdcDoc): ErrorObject[] {
+export function checkRefs(doc: LdcProject): ErrorObject[] {
   const errs: ErrorObject[] = []
   // 遍历节点，type 查清单、dict/bind/to 查各自区
   if (!componentMap.has(node.type))

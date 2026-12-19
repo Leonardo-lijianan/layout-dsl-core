@@ -6,3 +6,5 @@ const errUnknownComponent = (path: string, type: string) =>
 
 const errDictNotFound = (path: string, dict: string) =>
   makeError(path, `字典 ${dict} 不存在`, { keyword: 'dictExists', params: { dict } });
+
+export { errUnknownComponent, errDictNotFound };

@@ -1,5 +1,5 @@
-# schemas/ldc.schema.yaml
-$id: "ldc:doc"
+# schemas/ldc.adc.yaml
+$id: "ldc:project"
 $comment: "version: 0.1.0"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 

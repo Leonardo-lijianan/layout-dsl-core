@@ -3,6 +3,6 @@ import { buildAdcChecker } from "./checker/checker.js";
 
 const adcSchemaBundle = await loadAdcSchemaFile('assets/adc/schemas/adc.schema.yaml');
 
-const { adcAjv, adcChecker } = buildAdcChecker(adcSchemaBundle);
+const adcChecker = buildAdcChecker(adcSchemaBundle.value);
 
-export { adcAjv, adcChecker };
+export { adcChecker };

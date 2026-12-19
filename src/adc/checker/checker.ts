@@ -12,7 +12,7 @@ type SplitResult = {
   errors: LocatedError[];
 };
 
-function buildAdcChecker(adcSchema: AnySchema) {
+function buildAdcChecker(adcSchema: AdcSchema) {
   const adcAjv = new Ajv2020({ allErrors: true });
 
   if (typeof adcSchema === 'boolean')
@@ -38,7 +38,7 @@ function buildAdcChecker(adcSchema: AnySchema) {
     return { decl, schema, errors };
   }
 
-  return { adcAjv, adcChecker };
+  return adcChecker;
 }
 
 export { buildAdcChecker };

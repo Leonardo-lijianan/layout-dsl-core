@@ -1,62 +1,84 @@
 // src/ldc/checker.ts
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { loadAdcSchemaFile, loadAnySchemaFile } from "../adc/loader.js";
-import { adcAjv, adcChecker } from "../adc/index.js";
+import { adcChecker } from "../adc/index.js";
+import { loadLdcCompDefsFile } from './loader.js';
+import { listCompDefFiles } from './loader.js';
+import type { ErrorObject, ValidateFunction } from 'ajv';
+import { ajvToLocated, renderLocatedErrors } from '../adc/error/render.js';
+import type { ValidateTables } from '../adc/checker/symbol-table.js';
+import type { LdcNode, LdcProject } from './types/generated.js';
+import type { LocatedError } from '../adc/types/error.js';
+import { errUnknownComponent } from './error.js';
 
-adcAjv.addKeyword({ keyword: 'x-ui', schemaType: 'object', valid: true });
+
+const ldcAjv = new Ajv2020({ allErrors: true });
+ldcAjv.addKeyword({ keyword: 'x-ui', schemaType: 'object', valid: true });
 const commonSchemaBundle = await loadAnySchemaFile('assets/ldc/schemas/common.yaml');
-adcAjv.addSchema(commonSchemaBundle.value, "ldc:common");
+ldcAjv.addSchema(commonSchemaBundle.value, "ldc:common");
 
-const ajv = new Ajv2020({ allErrors: true });
 const compsDefSchemaBundle = await loadAnySchemaFile('assets/ldc/schemas/comps.schema.yaml');
-const validateCompsDef = ajv.compile(compsDefSchemaBundle.value);
+const validateCompsDef = ldcAjv.compile(compsDefSchemaBundle.value);
 
-const ldcSchemaBundle = await loadAdcSchemaFile('assets/ldc/schemas/ldc.schema.yaml');
+const ldcSchemaBundle = await loadAdcSchemaFile('assets/ldc/schemas/ldc.adc.yaml');
 const { decl, schema, errors } = adcChecker(ldcSchemaBundle.value);
-const validateLdc = ajv.compile(schema);
+if (errors.length) throw new Error('ldc.adc.yaml 声明形状错');   // 或边界 render，见下
+const validateLdc = ldcAjv.compile(schema);
 
+const COMP_DEFS_DIR = 'assets/ldc/components/builtin/';
+// 领域侧：只填，不判定
+const validTables: ValidateTables = new Map();
 
+// 替掉手抄的 COMPS_YAML_FILE_PATHS
+for (const filePath of await listCompDefFiles(COMP_DEFS_DIR)) {
+  // 导入真正的components文件并转成js原生对象
+  console.log(`校验 ${filePath}:`);
+  const bundle = await loadLdcCompDefsFile(filePath);
 
-// const COMPS_YAML_FILE_PATHS: string[] = [
-//   'assets/ldc/components/builtin/layout.yaml',
-//   'assets/ldc/components/builtin/form.yaml',
-//   'assets/ldc/components/builtin/composite.yaml'
-// ];
-//
-// const propsSchemaMap = new Map<string, ValidateFunction>();
-//
-// for (const filePath of COMPS_YAML_FILE_PATHS) {
-//   // 导入真正的components文件并转成js原生对象
-//   console.log(`校验 ${filePath}:`);
-//   const bundle = await loadLdcCompDefsFile(filePath);
-//
-//   // 验证
-//   if (validateCompsDef(bundle.value)) {
-//     console.log('validateCompsDef校验通过');
-//     for (const compDef of bundle.value.componentDefs) {
-//       const validatePropsParticle = ajv.compile(compDef.propsSchema);
-//       propsSchemaMap.set(compDef.type, validatePropsParticle);
-//       console.log(`type: ${compDef.type}`);
-//     }
-//   } else {
-//     const errs: string = renderAjvErrors(validateCompsDef.errors, bundle.doc, bundle.source);
-//     console.error(errs);
-//   }
-// }
+  // 领域侧：只填，不判定
+  const comps = new Map<string, ValidateFunction>();
+  validTables.set('components', comps);
 
+  // 验证
+  if (validateCompsDef(bundle.value)) {
+    console.log('validateCompsDef校验通过');
+    for (const compDef of bundle.value.componentDefs) {
+      const validatePropsParticle = ldcAjv.compile(compDef.propsSchema);
+      comps.set(compDef.type, validatePropsParticle);
+      console.log(`type: ${compDef.type}`);
+    }
+  } else {
+    const errs: string = renderLocatedErrors(validateCompsDef.errors?.map(ajvToLocated) ?? [], bundle.doc, bundle.source);
+    console.error(errs);
+  }
+}
 
-// // ── props 校验：包一层 ajv，把路径拼成文档绝对路径 ──
-// // 跟 ajv 的 validateXxx 同形状：给数据，还 LocatedError[]，不打印
-// function validateProps(
-//   type: string,
-//   props: JsonObject | undefined,
-//   basePath: string,                       // 如 /layout/props，由调用方给
-//   validate: (p: JsonObject | undefined) => boolean,   // propsSchemaMap.get(type)
-//   rawErrors: () => ErrorObject[] | null | undefined   // validate.errors 的取法
-// ): LocatedError[] {
-//   if (!validate) return [errUnknownComponent(basePath.replace(/\/props$/, ''), type)];
-//   if (validate(props)) return [];
-//   return (rawErrors() ?? []).map(e =>
-//     ajvToLocated({ ...e, instancePath: `${basePath}${e.instancePath}` } as ErrorObject)
-//   );
-// }
+type RefineRule = { field: string; by: string; table: string };
+const refineRules = (decl.$refine as RefineRule[] | undefined) ?? [];
+
+// 遍历 + 按兄弟字段动态选：返回数据，不打印
+function validateTables(project: LdcProject): LocatedError[] {
+  const out: LocatedError[] = [];
+  const visit = (node: LdcNode, path: string) => {
+    const rec = node as unknown as Record<string, unknown>;
+    for (const rule of refineRules) {
+      if (rule.field !== 'props') continue;              // 这一版只处理粗 object 的 props
+      const key = String(rec[rule.by] ?? '');
+      const validate = validTables.get(rule.table)?.get(key);
+      if (!validate) { out.push(errUnknownComponent(path, key)); continue; }
+      if (validate(rec[rule.field])) continue;
+      for (const e of validate.errors ?? [])
+        out.push(ajvToLocated({
+          ...e, instancePath: `${path}/${rule.field}${e.instancePath}`
+        } as ErrorObject));
+    }
+    node.children?.forEach((n, i) => visit(n, `${path}/children/${i}`));
+    for (const [slot, nodes] of Object.entries(node.slots ?? {}))
+      nodes.forEach((n, i) => visit(n, `${path}/slots/${slot}/${i}`));
+  };
+  visit(project.layout, '/layout');
+  project.overlays?.forEach((n, i) => visit(n, `/overlays/${i}`));
+  return out;
+}
+
+export { validateLdc, validateTables, decl, errors, ldcAjv };

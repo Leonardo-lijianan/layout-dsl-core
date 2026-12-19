@@ -75,7 +75,7 @@ export interface Xui {
 
 export type ActionDef = ActionOpenModal | ActionCloseModal | ActionConfirm | ActionCall | ActionReload | ActionNavigate
 
-export interface LdcDoc {
+export interface LdcProject {
   dsl: 'layout-dsl-core'
   version: string
   meta: LdcMeta

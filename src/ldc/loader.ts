@@ -1,13 +1,18 @@
 import { loadYamlFile } from '../adc/loader.js';
-import type { LoadedLdcCompDefsBundle, LoadedLdcDocBundle } from './types/loader.js';
-import type { LdcComponentDefs, LdcDoc } from './types/generated.js';
+import type { LoadedLdcCompDefsBundle, LoadedLdcProjectBundle } from './types/loader.js';
+import type { LdcComponentDefs, LdcProject } from './types/generated.js';
+import { listYamlFiles } from '../adc/loader.js';
+
+async function listCompDefFiles(dir: string): Promise<string[]> {
+  return listYamlFiles(dir);
+}
 
 async function loadLdcCompDefsFile(filePath: string): Promise<LoadedLdcCompDefsBundle> {
   return loadYamlFile<LdcComponentDefs>(filePath);
 }
 
-async function loadLdcDocFile(filePath: string): Promise<LoadedLdcDocBundle> {
-  return loadYamlFile<LdcDoc>(filePath);
+async function loadLdcProjectFile(filePath: string): Promise<LoadedLdcProjectBundle> {
+  return loadYamlFile<LdcProject>(filePath);
 }
 
-export { loadLdcCompDefsFile, loadLdcDocFile };
+export { listCompDefFiles, loadLdcCompDefsFile, loadLdcProjectFile };
