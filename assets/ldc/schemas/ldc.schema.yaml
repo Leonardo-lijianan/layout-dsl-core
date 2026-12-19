@@ -2,10 +2,22 @@
 $id: "ldc:doc"
 $comment: "version: 0.1.0"
 $schema: "https://json-schema.org/draft/2020-12/schema"
+
+$refTargets:
+  dict:      /dicts              # props.dict → dicts
+  overlay:   /overlays           # action.to → overlays[].id
+  state:     /state
+$uniqueKeys:
+  - /layout/**/id                # 节点 id 全局唯一
+  - /overlays/**/id
+$slotAllowed:                    # 从 capabilities.slots 来
+  default: [Section, Grid, ...]
+$refine:
+  - { field: props, by: type, table: components }
+
 type: object
 required: [dsl, version, meta, layout]
 additionalProperties: false
-
 properties:
   dsl:
     const: "layout-dsl-core"

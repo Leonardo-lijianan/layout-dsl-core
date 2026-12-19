@@ -1,4 +1,4 @@
-import { KEYWORD_HINT } from '../constants.js';
+import { DEFAULT_ERROR_HINT } from '../constants.js';
 
 interface LocatedError {
   keyword: string
@@ -9,7 +9,7 @@ interface LocatedError {
 
 function formatLocatedError(err: LocatedError): string {
   const p = err.params ?? {};
-  const hint = KEYWORD_HINT[err.keyword];
+  const hint = DEFAULT_ERROR_HINT[err.keyword];
   const suffix = hint ? hint(p)
     : Object.keys(p).length > 0 ? ` → ${JSON.stringify(p)}` : '';
   return `[X] ${err.message}${suffix}`;

@@ -1,0 +1,155 @@
+# assets/schemas/adc.schema.yaml
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://any-dsl-core/adc/2026-12/schemas/adc.schema.yaml
+title: ADC — Any DSL Core (meta-schema)
+type: object
+
+properties:
+  $refTargets:  { $ref: '#/$defs/RefTargets' }
+  $refType:     { $ref: '#/$defs/RefType' }
+  $noUnused:    { $ref: '#/$defs/NoUnused' }
+  $uniqueKeys:  { $ref: '#/$defs/UniqueKeys' }
+  $namePattern: { $ref: '#/$defs/NamePattern' }
+  $reserved:    { $ref: '#/$defs/Reserved' }
+  $depEdges:    { $ref: '#/$defs/DepEdges' }
+  $slotAllowed: { $ref: '#/$defs/SlotAllowed' }
+  $refine:      { $ref: '#/$defs/Refine' }
+  $hooks:       { $ref: '#/$defs/Hooks' }
+
+additionalProperties: true
+
+$defs:
+
+  RefTargets:
+    type: object
+    description: "字段名(或点路径) → 目标集合 Pointer"
+    additionalProperties:
+      oneOf:
+        - type: string
+          description: "目标集合 Pointer 简写"
+        - type: object
+          required: [target]
+          properties:
+            target: { type: string, description: "目标集合 Pointer" }
+            kind:   { type: string, description: "目标元素 kind（配合 ADC-02）" }
+            via:    { type: string, description: "引用值在节点上的取值路径，默认同名字段" }
+          additionalProperties: false
+
+  RefType:
+    type: object
+    description: "引用字段 → 期望目标类型约束"
+    additionalProperties:
+      type: object
+      required: [target, kind]
+      properties:
+        target: { type: string }
+        kind:   { type: string }
+      additionalProperties: false
+
+  NoUnused:
+    type: array
+    description: "需检查无未使用定义的集合 Pointer 列表"
+    items:
+      oneOf:
+        - type: string
+        - type: object
+          required: [target]
+          properties:
+            target: { type: string }
+            except:
+              type: array
+              items: { type: string }
+              description: "豁免名/前缀"
+          additionalProperties: false
+
+  UniqueKeys:
+    type: array
+    description: "唯一键 Pointer（可含 * 与 ** 通配）"
+    items: { type: string }
+    uniqueItems: true
+    minItems: 1
+
+  NamePattern:
+    type: object
+    description: "角色 → 命名风格（是角色，不是 JSON Schema type）"
+    additionalProperties:
+      oneOf:
+        - type: string
+          enum: [PascalCase, camelCase, snake_case, kebab-case, UPPER_SNAKE, lower]
+        - type: object
+          properties:
+            preset:  { enum: [PascalCase, camelCase, snake_case, kebab-case, UPPER_SNAKE, lower] }
+            pattern: { type: string, description: "自定义正则（覆盖 preset）" }
+            flags:   { type: string, description: "正则 flag，如 i" }
+          additionalProperties: false
+
+  Reserved:
+    type: object
+    description: "角色 → 保留字列表"
+    additionalProperties:
+      type: array
+      items: { type: string }
+      uniqueItems: true
+
+  DepEdges:
+    type: object
+    description: "依赖方向白名单"
+    properties:
+      allowed:
+        type: array
+        description: "允许的有向边，每项为 [fromKind, toKind] 二元组"
+        items:
+          type: array
+          items: { type: string }
+          minItems: 2
+          maxItems: 2
+      denyCycles:
+        type: boolean
+        default: false
+        description: "true 则要求环检测（C32 通常走 hook:no-cycle）"
+    additionalProperties: false
+
+  SlotAllowed:
+    type: object
+    description: "slot/位置名 → 允许出现的类型白名单"
+    additionalProperties:
+      type: array
+      items: { type: string }
+      uniqueItems: true
+      minItems: 1
+
+  Refine:
+    type: array
+    description: "粗 object 字段的细化规则（可多条，支持嵌套字段）"
+    items:
+      type: object
+      required: [field, by, table]
+      properties:
+        field: { type: string, description: "粗 object 字段（可点路径，如 props.options）" }
+        by:    { type: string, description: "分发键（兄弟字段，如 type 或 _optKind）" }
+        table: { type: string, description: "细 schema 表名（如 components 或 optionSchemas）" }
+      additionalProperties: false
+    minItems: 1
+
+  Hooks:
+    type: array
+    description: "插件钩子声明（core 调度，领域判定；不编号）"
+    items:
+      type: object
+      required: [id, trigger]
+      properties:
+        id: { type: string, description: "钩子标识，报错码为 hook:<id>" }
+        trigger:
+          type: object
+          properties:
+            kind:  { enum: [graph, node, document, exit], description: "触发时机类别" }
+            path:  { type: string, description: "命中路径（glob 或 Pointer）" }
+            when:  { type: string, description: "命中条件（表达式，领域定义语义）" }
+            scope: { type: string, description: "作用域 Pointer" }
+            filter:
+              type: object
+              description: "过滤条件对象，如 kind 等于 Entity"
+              additionalProperties: true
+          additionalProperties: true
+        severity: { enum: [error, warn], default: error }
+      additionalProperties: false

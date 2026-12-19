@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "gen:types": "node scripts/gen-types.mjs",
+    "gen:types": "node scripts/adc/gen-types.mjs && node scripts/ldc/gen-types.mjs",
     "build": "npm run gen:types && tsc",
-    "start": "node dist/index.js",
+    "start": "node dist/ldc/index.js",
     "bs": "npm run build && npm run start",
     "dev": "tsc --watch"
   },
