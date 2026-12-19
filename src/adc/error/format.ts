@@ -1,11 +1,5 @@
 import { DEFAULT_ERROR_HINT } from '../constants.js';
-
-interface LocatedError {
-  keyword: string
-  instancePath: string
-  message: string
-  params?: Record<string, unknown>
-}
+import type { LocatedError } from "../types/error.js";
 
 function formatLocatedError(err: LocatedError): string {
   const p = err.params ?? {};
@@ -24,4 +18,3 @@ function expandPath(err: LocatedError): string {
 }
 
 export { formatLocatedError, expandPath };
-export type { LocatedError };

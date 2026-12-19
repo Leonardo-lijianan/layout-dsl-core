@@ -93,7 +93,7 @@ export type Hooks = {
   severity?: 'error' | 'warn'
 }[]
 
-export interface ADCAnyDSLCoreMetaSchema {
+export interface AdcSchema {
   $refTargets?: RefTargets
   $refType?: RefType
   $noUnused?: NoUnused

@@ -1,7 +1,7 @@
 # assets/schemas/adc.schema.yaml
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: https://any-dsl-core/adc/2026-12/schemas/adc.schema.yaml
-title: ADC — Any DSL Core (meta-schema)
+title: adc schema
 type: object
 
 properties:

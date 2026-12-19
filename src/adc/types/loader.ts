@@ -1,5 +1,6 @@
 import type { AnySchema } from 'ajv';
 import type { YamlDocument } from './aliases.js';
+import type { AdcSchema } from './generated.js';
 
 interface LoadedYamlBundle<T> {
   source: string,
@@ -8,5 +9,6 @@ interface LoadedYamlBundle<T> {
 };
 
 type LoadedAnySchemaBundle = LoadedYamlBundle<AnySchema>;
+type LoadedAdcSchemaBundle = LoadedYamlBundle<AdcSchema>;
 
-export type { YamlDocument, LoadedYamlBundle, LoadedAnySchemaBundle };
+export type { YamlDocument, LoadedYamlBundle, LoadedAnySchemaBundle, LoadedAdcSchemaBundle };

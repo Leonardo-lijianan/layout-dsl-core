@@ -1,42 +1,45 @@
-// src/validate/checker.ts
-import type { ErrorObject } from 'ajv';
-import type { JsonObject } from '../types/generated.js';
+// src/adc/checker/checker.ts
+import { Ajv2020 } from 'ajv/dist/2020.js';
+import type { AnySchema, SchemaObject, ValidateFunction } from 'ajv';
 import { ajvToLocated } from '../error/render.js';
-import type { LocatedError } from '../error/format.js';
+import type { LocatedError } from '../types/error.js';
+import { SchemaError } from '../types/error.js';
+import type { AdcSchema } from '../types/generated.js';
 
-// ── 自定义错误工厂：跟 ajv 出来的 LocatedError 同一契约 ──
-function makeError(
-  instancePath: string,
-  message: string,
-  extra: { keyword?: string; params?: Record<string, unknown> } = {}
-): LocatedError {
-  return {
-    keyword: extra.keyword ?? 'custom',
-    instancePath,
-    message,
-    params: extra.params ?? {}
+type SplitResult = {
+  decl: Record<string, unknown>;
+  schema: AnySchema;
+  errors: LocatedError[];
+};
+
+function buildAdcChecker(adcSchema: AnySchema) {
+  const adcAjv = new Ajv2020({ allErrors: true });
+
+  if (typeof adcSchema === 'boolean')
+    throw new SchemaError('adc.schema.yaml 必须是对象 schema');
+
+  let validateAdc: ValidateFunction;
+  try { validateAdc = adcAjv.compile(adcSchema); }
+  catch (e) { throw new SchemaError('*.adc.yaml 编译失败', e); }
+  const ADC_KEYS = new Set(Object.keys(adcSchema.properties ?? {}));
+
+  function adcChecker(adcInstance: AdcSchema): SplitResult {
+    if (typeof adcInstance === 'boolean') return { decl: {}, schema: adcInstance, errors: [] };
+
+    const errors: LocatedError[] = [];
+    if (!validateAdc(adcInstance)) errors.push(...(validateAdc.errors ?? []).map(ajvToLocated));
+
+    const decl: Record<string, unknown> = {};
+    const schema: SchemaObject = {};
+    for (const [k, v] of Object.entries(adcInstance)) {
+      if (ADC_KEYS.has(k)) decl[k] = v;
+      else schema[k] = v;
+    }
+    return { decl, schema, errors };
   }
+
+  return { adcAjv, adcChecker };
 }
 
-// 语义化构造器：keyword 决定 KEYWORD_HINT 查表文案
-const errUnknownComponent = (path: string, type: string) =>
-  makeError(path, `component类型 ${type} 不存在`, { keyword: 'componentExists', params: { type } });
-
-const errDictNotFound = (path: string, dict: string) =>
-  makeError(path, `字典 ${dict} 不存在`, { keyword: 'dictExists', params: { dict } });
-
-// ── props 校验：包一层 ajv，把路径拼成文档绝对路径 ──
-// 跟 ajv 的 validateXxx 同形状：给数据，还 LocatedError[]，不打印
-function validateProps(
-  type: string,
-  props: JsonObject | undefined,
-  basePath: string,                       // 如 /layout/props，由调用方给
-  validate: (p: JsonObject | undefined) => boolean,   // propsSchemaMap.get(type)
-  rawErrors: () => ErrorObject[] | null | undefined   // validate.errors 的取法
-): LocatedError[] {
-  if (!validate) return [errUnknownComponent(basePath.replace(/\/props$/, ''), type)];
-  if (validate(props)) return [];
-  return (rawErrors() ?? []).map(e =>
-    ajvToLocated({ ...e, instancePath: `${basePath}${e.instancePath}` } as ErrorObject)
-  );
-}
+export { buildAdcChecker };
+export type { SplitResult };

@@ -11,7 +11,7 @@ const readYaml = async (p) =>
   parseDocument(await readFile(p, 'utf8')).toJS();
 
 const compsSchema = await readYaml('assets/ldc/schemas/comps.schema.yaml');
-const ldcSchema = await readYaml('assets/ldc/schemas/ldc.schema.yaml');
+const ldcSchema = await readYaml('assets/ldc/schemas/ldc.adc.yaml');
 
 // 组件定义里的 props 是 JSON Schema 片段，不展开 propNode 递归类型
 compsSchema.$defs.componentDef.properties.props = {

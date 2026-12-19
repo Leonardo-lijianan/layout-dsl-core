@@ -2,7 +2,7 @@ import type { ErrorObject } from 'ajv';
 import type { YamlDocument } from '../types/aliases.js';
 import { expandPath, formatLocatedError } from './format.js';
 import { lineOf, getContext } from './locate.js';
-import type { LocatedError } from './format.js';
+import type { LocatedError } from "../types/error.js";
 
 function renderError(err: LocatedError, doc: YamlDocument, source: string): string {
   const specificPath = expandPath(err);
@@ -39,4 +39,3 @@ function renderLocatedErrors(errors: LocatedError[], doc: YamlDocument, source: 
 }
 
 export { renderAjvErrors, renderLocatedErrors, ajvToLocated };
-export type { LocatedError };

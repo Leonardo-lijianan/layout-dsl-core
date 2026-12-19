@@ -55,3 +55,13 @@ dsl:primary-required 缺主键（领域）
 ---
 
 这套从"要不要为校验改 LDC 结构"一路推到错误码命名空间，闭环了。要不要我现在把 `adc.schema.yaml` 契约头 + 9 个词汇的正式类型定义落出来，配 layout 和 polyforge 两份对照填写示例，跑一遍验证？
+
+
+---
+
+Ajv作用
+
+1. 静态 $ref 可解 → addSchema（仅 ldc:common）
+2. 非 JSON Schema → addKeyword（仅 x-ui）
+3. XdcSchema → compile
+4. 按兄弟字段动态选 → typeSchemaMap + $refine 派发
