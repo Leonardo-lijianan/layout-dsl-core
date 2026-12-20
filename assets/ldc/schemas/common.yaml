@@ -39,6 +39,7 @@ $defs:
       widget: { type: string, enum: [Input, Select, Switch, DatePicker, Checkbox, Radio] }
       required: { type: boolean }
       options:  { type: string }
+      dict: { type: string }
   column:
     type: object
     required: [key, title]
@@ -47,3 +48,4 @@ $defs:
       key:    { type: string }
       title:  { type: string }
       render: { type: string, enum: [Tag, StatusBadge, Link] }
+      dict: { type: string }

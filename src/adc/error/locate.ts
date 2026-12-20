@@ -32,7 +32,16 @@ function locateNode(doc: YamlDocument, segments: string[], keyword: string, para
 function lineOf(doc: YamlDocument, source: string, segments: string[], keyword: string, params: Record<string, unknown>): number | '?' {
   const node = locateNode(doc, segments, keyword, params);
   if (isNode(node) && node.range?.[0] != null) return getYamlLine(source, node.range[0]);
-  if (isNode(doc.contents) && doc.contents.range?.[0] != null) return getYamlLine(source, doc.contents.range[0]);
+
+  // 展开后的路径可能指向不存在的节点（required 的缺失键、未知的 additionalProperty）
+  // 逐级回退到最近的真实祖先，而不是直接掉到文档首节点
+  for (let i = segments.length - 1; i > 0; i--) {
+    const parent = doc.getIn(segments.slice(0, i), true);
+    if (isNode(parent) && parent.range?.[0] != null)
+      return getYamlLine(source, parent.range[0]);
+  }
+  if (isNode(doc.contents) && doc.contents.range?.[0] != null)
+    return getYamlLine(source, doc.contents.range[0]);
   return '?';
 }
 

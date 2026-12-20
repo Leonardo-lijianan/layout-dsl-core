@@ -66,13 +66,16 @@ actions:                         # 可选；value 为 actionDef(oneOf 6 种)
     type: confirm
     message: 确认删除该条记录？
     onOk: { type: call, api: api.user.delete }
-    onCancel: { type: closeModal }
+    onCancel: { type: closeOverlay }
   openUserForm:
-    type: openModal
+    type: openOverlay
     to: userForm                 # → overlays[].id
     params: { id: "${row.id}" }
+  openUserDetail:               # 新增：指向 userDetail 浮层
+    type: openOverlay
+    to: userDetail
   closeUserForm:
-    type: closeModal
+    type: closeOverlay
     to: userForm                 # 新增：指定关哪层
 
 # ---------- layout 排版树 ----------
@@ -80,53 +83,46 @@ actions:                         # 可选；value 为 actionDef(oneOf 6 种)
 layout:
   id: page
   type: Row
-  props:
-    {}
+  props: {}
   children:
     - id: bar
       type: FilterBar
       props:
         fields:
-          - { name: kw, label: 关键字, widget: input }
-          - { name: status, label: 状态, widget: select, dict: orderStatus }
+          - { name: kw, label: 关键字, widget: Input }
+          - { name: status, label: 状态, widget: Select, dict: orderStatus }
         actions:
-          - label: 新建
-            type: primary
-            action: { type: openModal, to: userForm }
-          - label: 查询
-            action: { type: call, api: api.user.search }
+          - { label: 新建, action: openUserForm }
+          - { label: 查询, action: doSearch }
     - id: tb
       type: Table
       props:
         bind: list               # → state.list
         columns:
-          - { key: name, label: 姓名 }
-          - { key: phone, label: 手机号 }
-          - { key: status, label: 状态, dict: orderStatus }
-          - key: act
-            label: 操作
-            actions:
-              - label: 查看
-                action: { type: openModal, to: userDetail }
-              - label: 编辑
-                action: { type: openModal, to: userForm, params: { id: "${row.id}" } }
-              - label: 删除
-                action: { type: confirm, message: 确认删除？, onOk: { type: call, api: api.user.delete } }
+          - { key: name, title: 姓名 }
+          - { key: phone, title: 手机号 }
+          - { key: status, title: 状态, dict: orderStatus }
+          - { key: act, title: 操作 }
+        rowActions:
+          - { label: 查看, action: openUserDetail }
+          - { label: 编辑, action: openUserForm }
+          - { label: 删除, action: confirmDelete }
       visible: true             # 可选 boolean
     # slots 示例（ldcNode 可选字段）
     - id: extra
-      type: Container
+      type: Card
+      props: {}
       slots:
         footer:
           - id: tip
-            type: Text
-            props: { content: '共 {{total}} 条' }
+            type: Typography
+            props: { text: '共 {{total}} 条' }
             visible: "state.list.length>0"   # 可选 string 表达式
 
 # ---------- overlays 浮层区 ----------
 # 可选；不挂文档流，按 id 引用。每项就是 ldcNode
 overlays:
-  - id: userDetail              # openModal.to 指向此 id
+  - id: userDetail              # openOverlay.to 指向此 id
     type: Modal
     props:
       title: 用户详情           # 旧 modalDef 的提权字段，现收进 props
@@ -138,10 +134,10 @@ overlays:
         type: Descriptions
         props:
           bind: detail
-          items:
-            - { key: name, label: 姓名 }
-            - { key: phone, label: 手机号 }
-            - { key: status, label: 状态, dict: orderStatus }
+          columns:
+            - { key: name, title: 姓名 }
+            - { key: phone, title: 手机号 }
+            - { key: status, title: 状态, dict: orderStatus }
 
   - id: userForm
     type: Modal
@@ -153,9 +149,9 @@ overlays:
           bind: form
           layout: vertical
           fields:
-            - { name: name, label: 姓名, widget: input, required: true }
-            - { name: phone, label: 手机号, widget: input }
-            - { name: gender, label: 性别, widget: radio, dict: gender }
+            - { name: name, label: 姓名, widget: Input, required: true }
+            - { name: phone, label: 手机号, widget: Input }
+            - { name: gender, label: 性别, widget: Radio, dict: gender }
 
   - id: filterDrawer
     type: Drawer
@@ -166,4 +162,4 @@ overlays:
         props:
           bind: advForm
           fields:
-            - { name: date, label: 日期, widget: datePicker }
+            - { name: date, label: 日期, widget: DatePicker }

@@ -28,16 +28,15 @@ const validateLdc = ldcAjv.compile(schema);
 const COMP_DEFS_DIR = 'assets/ldc/components/builtin/';
 // 领域侧：只填，不判定
 const validTables: ValidateTables = new Map();
+// 领域侧：只填，不判定
+const comps = new Map<string, ValidateFunction>();
+validTables.set('components', comps);
 
 // 替掉手抄的 COMPS_YAML_FILE_PATHS
 for (const filePath of await listCompDefFiles(COMP_DEFS_DIR)) {
   // 导入真正的components文件并转成js原生对象
   console.log(`校验 ${filePath}:`);
   const bundle = await loadLdcCompDefsFile(filePath);
-
-  // 领域侧：只填，不判定
-  const comps = new Map<string, ValidateFunction>();
-  validTables.set('components', comps);
 
   // 验证
   if (validateCompsDef(bundle.value)) {

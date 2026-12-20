@@ -82,7 +82,7 @@ componentDefs:
       atomic: false
       style: true
       bindable: false
-      slots: []
+      slots: [footer]
       events: []
     defaults: {}
     propsSchema:

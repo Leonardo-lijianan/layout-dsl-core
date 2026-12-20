@@ -106,29 +106,29 @@ $defs:
 
   actionDef:
     oneOf:
-      - { $ref: "#/$defs/actionOpenModal" }
-      - { $ref: "#/$defs/actionCloseModal" }
+      - { $ref: "#/$defs/actionOpenOverlay" }
+      - { $ref: "#/$defs/actionCloseOverlay" }
       - { $ref: "#/$defs/actionConfirm" }
       - { $ref: "#/$defs/actionCall" }
       - { $ref: "#/$defs/actionReload" }
       - { $ref: "#/$defs/actionNavigate" }
 
-  actionOpenModal:
+  actionOpenOverlay:
     type: object
     required: [type, to]
     additionalProperties: false
     properties:
-      type: { const: "openModal" }
+      type: { const: "openOverlay" }
       # to 指向 overlays[].id
       to: { type: string, minLength: 1 }
       params: { type: object }
 
-  actionCloseModal:
+  actionCloseOverlay:
     type: object
     required: [type]
     additionalProperties: false
     properties:
-      type: { const: "closeModal" }
+      type: { const: "closeOverlay" }
       # 不填关当前层，填了关指定层
       to: { type: string, minLength: 1 }
 

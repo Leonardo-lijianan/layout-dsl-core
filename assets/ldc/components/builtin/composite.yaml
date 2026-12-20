@@ -615,3 +615,18 @@ componentDefs:
           x-ui: { group: 样式, widget: switch, order: 4, label: 斜体 }
         style:
           $ref: "ldc:common#/$defs/style"
+
+  - type: Drawer
+    version: 1
+    label: Drawer 抽屉
+    category: 复合组件
+    capabilities: { container: true, layout: true, atomic: false, style: true, bindable: false, slots: [header, footer], events: [onClose] }
+    propsSchema:
+      type: object
+      additionalProperties: false
+      properties:
+        title:    { type: string }
+        width:    { type: number }
+        placement: { type: string, enum: [left, right, top, bottom] }
+        maskClosable: { type: boolean }
+        style: { $ref: "ldc:common#/$defs/style" }

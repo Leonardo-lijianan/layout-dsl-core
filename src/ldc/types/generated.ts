@@ -73,7 +73,8 @@ export interface Xui {
 }
 
 
-export type ActionDef = ActionOpenModal | ActionCloseModal | ActionConfirm | ActionCall | ActionReload | ActionNavigate
+export type ActionDef =
+  ActionOpenOverlay | ActionCloseOverlay | ActionConfirm | ActionCall | ActionReload | ActionNavigate
 
 export interface LdcProject {
   dsl: 'layout-dsl-core'
@@ -129,15 +130,15 @@ export interface LdcNode {
   }
   visible?: boolean | string
 }
-export interface ActionOpenModal {
-  type: 'openModal'
+export interface ActionOpenOverlay {
+  type: 'openOverlay'
   to: string
   params?: {
     [k: string]: unknown
   }
 }
-export interface ActionCloseModal {
-  type: 'closeModal'
+export interface ActionCloseOverlay {
+  type: 'closeOverlay'
   to?: string
 }
 export interface ActionConfirm {
