@@ -1,0 +1,11 @@
+{
+  "yaml.schemaStore.enable": false,
+  "yaml.schemas": {
+    "./packages/any-dsl-core/assets/adc/schemas/adc.schema.yaml": [
+      "**/*.adc.yaml"
+    ],
+    "./packages/any-dsl-core/assets/adc/schemas/adc.config.schema.yaml": [
+      "**/adc.config.yaml"
+    ]
+  }
+}

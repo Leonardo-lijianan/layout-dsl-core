@@ -1,0 +1,28 @@
+{
+  "name": "layout-dsl-core",
+  "version": "1.0.0",
+  "description": "Layout DSL validation built on any-dsl-core",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "assets/ldc/",
+    "docs/project-and-code-conventions.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test",
+    "validate:ldc": "node scripts/ldc/validate.mjs",
+    "start": "node scripts/ldc/validate.mjs projects/example.ldc.yaml"
+  },
+  "dependencies": {
+    "any-dsl-core": "1.0.0"
+  }
+}

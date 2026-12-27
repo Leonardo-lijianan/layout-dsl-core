@@ -1,0 +1,441 @@
+# assets/schemas/adc.schema.yaml
+$schema: https://json-schema.org/draft/2020-12/schema
+$comment: "adc-version: 0.1"
+$id: adc:schema
+
+type: object
+required: [ adc-version, id, version, root ]
+
+properties:
+  adc-version: { type: string, pattern: '^\d+\.\d+$' } # x.y
+  id:          { $ref: "#/$defs/SpecId" }
+  version:     { type: string, pattern: '^\d+\.\d+\.\d+$' } # x.y.z
+  root:        { $ref: "#/$defs/TypeNode" }
+  imports:     { type: array,  uniqueItems: true, items: { $ref: "#/$defs/SpecId" } }
+  types:       { $ref: "#/$defs/Types" }
+  targets:     { $ref: "#/$defs/Targets" }
+  refs:        { type: array,  items: { $ref: "#/$defs/TargetRef" } }
+  constraints: { type: array,  items: { $ref: "#/$defs/Constraint" } }
+  extensions:  { type: object, additionalProperties: true }
+
+additionalProperties: false
+
+$defs:
+  # <namespace>:<name>
+  SpecId: { type: string, pattern: '^[a-z]([a-z0-9-]*[a-z0-9])?:[a-z]([a-z0-9-]*[a-z0-9])?$' }
+
+
+  # 12 种值类型
+  BuiltinTypeEnum:
+    enum: [ object, array, map, union, enum, const, ref, # 结构/容器类
+            string, number, integer, boolean,            # 标量类
+            dynamic ]                                    # 兜底
+
+
+  # 通用标识符：字母和 `_` 开头，后面可以有字母、`_`、数字
+  Identifier:
+    type: string
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+
+  # 类型名使用大驼峰；内置 type 名均为小写，因此不会冲突
+  TypeName:
+    type: string
+    pattern: '^[A-Z][A-Za-z0-9_]*$'
+
+  # object.fields 的 key 使用小驼峰
+  FieldName:
+    type: string
+    pattern: '^[a-z][A-Za-z0-9_]*$'
+
+  # <SpecId>#<TypeName>
+  CrossTypeRef:
+    type: string
+    pattern: '^[a-z]([a-z0-9-]*[a-z0-9])?:[a-z]([a-z0-9-]*[a-z0-9])?#[A-Z][A-Za-z0-9_]*$'
+    # 运行时检查：# 后 typeName 不是 builtin，specId 在 imports 中
+
+  Ref:
+    oneOf:
+      - { $ref: "#/$defs/TypeName" }
+      - { $ref: "#/$defs/CrossTypeRef" }
+
+  FieldPath:
+    type: string
+    pattern: '^[a-z][A-Za-z0-9_]*(?:\.[a-z][A-Za-z0-9_]*)*$'
+
+  # JSON Pointer 通配：以 / 开头，段为 *、** 或普通段
+  PathPattern:
+    type: string
+    pattern: '^(?:/(?:\*\*|\*|(?:[^*~/]|~[01])+))+$'
+
+  # 相对路径通配：不以 / 开头，段为 *、** 或普通段
+  RelPathPattern:
+    type: string
+    pattern: '^(?:\*\*|\*|(?:[^*~/]|~[01])+)(?:/(?:\*\*|\*|(?:[^*~/]|~[01])+))*$'
+
+  # inlineRef.relative：part0 / part1 ...
+  PartRef:
+    type: string
+    pattern: '^part\d+$'
+
+  Types:
+    type: object
+    propertyNames: { $ref: "#/$defs/TypeName" }
+    additionalProperties: { $ref: "#/$defs/TypeNode" }
+
+  LocalPointer:
+    type: string
+    # RFC 6901 JSON Pointer：至少一段，段内 ~ 只能后接 0 或 1
+    pattern: '^(?:/(?:[^~/]|~[01])*)+$'
+
+  CrossTargetRef:
+    type: string
+    # <SpecId>#<targetName>
+    pattern: '^[a-z]([a-z0-9-]*[a-z0-9])?:[a-z]([a-z0-9-]*[a-z0-9])?#[A-Za-z_][A-Za-z0-9_]*$'
+
+  Targets:
+    type: object
+    propertyNames: { $ref: "#/$defs/Identifier" }
+    additionalProperties: { $ref: "#/$defs/Target" }
+
+  # ============================================================
+  # TypeNode / Field
+  # ============================================================
+
+  TypeNode:
+    type: object
+    allOf:
+      - $ref: "#/$defs/TypeBase"
+      - oneOf:
+          - $ref: "#/$defs/TypeObject"
+          - $ref: "#/$defs/TypeArray"
+          - $ref: "#/$defs/TypeMap"
+          - $ref: "#/$defs/TypeUnion"
+          - $ref: "#/$defs/TypeEnum"
+          - $ref: "#/$defs/TypeConst"
+          - $ref: "#/$defs/TypeRef"
+          - $ref: "#/$defs/TypeString"
+          - $ref: "#/$defs/TypeNumber"
+          - $ref: "#/$defs/TypeBoolean"
+          - $ref: "#/$defs/TypeDynamic"
+    unevaluatedProperties: false
+
+  Field:
+    type: object # strict mode: missing type "object" for keyword "unevaluatedProperties" at "adc:core#" (strictTypes)
+    allOf:
+      - $ref: "#/$defs/TypeBase"
+      - oneOf:
+          - $ref: "#/$defs/TypeObject"
+          - $ref: "#/$defs/TypeArray"
+          - $ref: "#/$defs/TypeMap"
+          - $ref: "#/$defs/TypeUnion"
+          - $ref: "#/$defs/TypeEnum"
+          - $ref: "#/$defs/TypeConst"
+          - $ref: "#/$defs/TypeRef"
+          - $ref: "#/$defs/TypeString"
+          - $ref: "#/$defs/TypeNumber"
+          - $ref: "#/$defs/TypeBoolean"
+          - $ref: "#/$defs/TypeDynamic"
+      - type: object
+        properties:
+          required: { type: boolean, default: false }
+          default: {}
+    unevaluatedProperties: false
+
+  TypeBase:
+    type: object
+    required: [ type ]
+    properties:
+      type:        { $ref: "#/$defs/BuiltinTypeEnum" }
+      notNull:     { type: boolean, default: true }
+      description: { type: string }
+      extensions:  { type: object, additionalProperties: true }
+    # 不能写 additionalProperties: false，闭合交给外层 TypeNode / Field 的 unevaluatedProperties: false。
+
+  TypeObject:
+    type: object
+    required: [ type ]
+    properties:
+      type: { const: object }
+      fields:
+        type: object
+        propertyNames: { $ref: "#/$defs/FieldName" }
+        additionalProperties: { $ref: "#/$defs/Field" }
+      additionalProperties:
+        oneOf:
+          - { type: boolean }
+          - { $ref: "#/$defs/TypeNode" }
+
+  TypeArray:
+    type: object
+    required: [ type, of ]
+    properties:
+      type: { const: array }
+      of:       { $ref: "#/$defs/TypeNode" }
+      minItems: { type: integer, minimum: 0 }
+      maxItems: { type: integer, minimum: 0 }
+      uniqueItems: { type: boolean }
+
+  TypeMap:
+    type: object
+    required: [ type, of ]
+    properties:
+      type:       { const: map }
+      of:         { $ref: "#/$defs/TypeNode" }
+      keyPattern: { type: string }
+
+  TypeUnion:
+    type: object
+    required: [ type, union ]
+    properties:
+      type: { const: union }
+      union:
+        type: array
+        minItems: 1
+        items: { $ref: "#/$defs/TypeNode" }
+
+  TypeEnum:
+    type: object
+    required: [ type, enum ]
+    properties:
+      type: { const: enum }
+      enum: { type: array, minItems: 1 }
+
+  TypeConst:
+    type: object
+    required: [ type, const ]
+    properties:
+      type: { const: const }
+      const: {}
+
+  TypeRef:
+    type: object
+    required: [ type, ref ]
+    properties:
+      type: { const: ref }
+      ref:  { $ref: "#/$defs/Ref" }
+
+  TypeString:
+    type: object
+    required: [ type ]
+    properties:
+      type: { const: string }
+      pattern:   { type: string }
+      minLength: { type: integer, minimum: 0 }
+      maxLength: { type: integer, minimum: 0 }
+
+  TypeNumber:
+    type: object
+    required: [ type ]
+    properties:
+      type: { enum: [ number, integer ] }
+      minimum: { type: number }
+      maximum: { type: number }
+
+  TypeBoolean:
+    type: object
+    required: [ type ]
+    properties:
+      type: { const: boolean }
+
+  TypeDynamic:
+    type: object
+    required: [ type ]
+    properties:
+      type: { const: dynamic }
+
+  # ============================================================
+  # targets / refs
+  # ============================================================
+
+  Target:
+    oneOf:
+      - type: object
+        required: [ source, selector, field ]
+        additionalProperties: false
+        properties:
+          source:   { $ref: "#/$defs/TargetSource" }
+          selector: { const: field }
+          field:    { $ref: "#/$defs/FieldName" }
+      - type: object
+        required: [ source, selector ]
+        additionalProperties: false
+        properties:
+          source:   { $ref: "#/$defs/TargetSource" }
+          selector: { const: key }
+
+  TargetSource:
+    oneOf:
+      - { $ref: "#/$defs/LocalPointer" }
+      - { $ref: "#/$defs/CrossTargetRef" }
+      - type: array
+        minItems: 1
+        items: { $ref: "#/$defs/LocalPointer" }
+
+  TargetRef:
+    type: object
+    required: [ path, target ]
+    additionalProperties: false
+    properties:
+      path:      { $ref: "#/$defs/PathPattern" }
+      target:    { $ref: "#/$defs/Identifier" }
+      required:  { type: boolean, default: false }
+      valueKind: { enum: [ string, stringArray ], default: string }
+      when:      { $ref: "#/$defs/When" }
+
+  When:
+    oneOf:
+      - type: object
+        required: [ field, equals ]
+        additionalProperties: false
+        properties:
+          field:  { $ref: "#/$defs/FieldName" }
+          equals: {}
+      - type: object
+        required: [ field, in ]
+        additionalProperties: false
+        properties:
+          field: { $ref: "#/$defs/FieldName" }
+          in:    { type: array, minItems: 1 }
+      - type: object
+        required: [ field, exists ]
+        additionalProperties: false
+        properties:
+          field:  { $ref: "#/$defs/FieldName" }
+          exists: { type: boolean }
+
+  # ============================================================
+  # constraints
+  # ============================================================
+
+  Constraint:
+    type: object
+    oneOf:
+      - { $ref: "#/$defs/ConstraintUnique" }
+      - { $ref: "#/$defs/ConstraintPolymorphic" }
+      - { $ref: "#/$defs/ConstraintGate" }
+      - { $ref: "#/$defs/ConstraintInlineRef" }
+      - { $ref: "#/$defs/ConstraintStateMachine" }
+      - { $ref: "#/$defs/ConstraintConditional" }
+      - { $ref: "#/$defs/ConstraintUnused" }
+
+  ConstraintUnique:
+    type: object
+    required: [ kind, path ]
+    additionalProperties: false
+    properties:
+      kind:  { const: unique }
+      path:  { $ref: "#/$defs/PathPattern" }
+      scope: { enum: [ doc, global ], default: doc }
+
+  ConstraintPolymorphic:
+    type: object
+    required: [ kind, target, by, table ]
+    additionalProperties: false
+    properties:
+      kind:   { const: polymorphic }
+      target: { $ref: "#/$defs/PathPattern" }
+      by:     { $ref: "#/$defs/FieldName" }
+      table:  { $ref: "#/$defs/PolymorphicTable" }
+      mergeDefaults: { type: boolean, default: false }
+
+  PolymorphicTable:
+    type: object
+    required: [ target, propsType ]
+    additionalProperties: false
+    properties:
+      target:   { $ref: "#/$defs/Identifier" }
+      propsType: { $ref: "#/$defs/RelPathPattern" }
+      defaults: { $ref: "#/$defs/RelPathPattern" }
+
+  ConstraintGate:
+    type: object
+    required: [ kind, target, by, source, field, policy ]
+    additionalProperties: false
+    properties:
+      kind:   { const: gate }
+      target: { $ref: "#/$defs/PathPattern" }
+      by:     { $ref: "#/$defs/FieldName" }
+      source: { $ref: "#/$defs/Identifier" }
+      field:  { $ref: "#/$defs/FieldPath" }
+      policy: { enum: [ allowWhenTrue, forbidWhenTrue, keysSubset, allowWhenContains ] }
+
+  ConstraintInlineRef:
+    type: object
+    required: [ kind, target, split, parts ]
+    additionalProperties: false
+    properties:
+      kind:   { const: inlineRef }
+      target: { $ref: "#/$defs/PathPattern" }
+      split:  { type: string, minLength: 1, maxLength: 1 }
+      parts:
+        type: array
+        minItems: 1
+        items: { $ref: "#/$defs/InlineRefPart" }
+
+  InlineRefPart:
+    type: object
+    required: [ index, target ]
+    additionalProperties: false
+    properties:
+      index:    { type: integer, minimum: 0 }
+      target:   { $ref: "#/$defs/Identifier" }
+      field:    { $ref: "#/$defs/FieldName" }
+      relative: { $ref: "#/$defs/PartRef" }
+
+  ConstraintStateMachine:
+    type: object
+    required: [ kind, target, values, state, initial, from, to ]
+    additionalProperties: false
+    properties:
+      kind:    { const: stateMachine }
+      target:  { $ref: "#/$defs/PathPattern" }
+      values:  { $ref: "#/$defs/RelPathPattern" }
+      state:   { $ref: "#/$defs/RelPathPattern" }
+      initial: { $ref: "#/$defs/RelPathPattern" }
+      from:    { $ref: "#/$defs/RelPathPattern" }
+      to:      { $ref: "#/$defs/RelPathPattern" }
+
+  ConstraintConditional:
+    type: object
+    required: [ kind, when, then ]
+    additionalProperties: false
+    properties:
+      kind: { const: conditional }
+      when: { $ref: "#/$defs/CondWhen" }
+      then:
+        type: array
+        minItems: 1
+        items: { $ref: "#/$defs/Constraint" }
+
+  CondWhen:
+    oneOf:
+      - type: object
+        required: [ path, equals ]
+        additionalProperties: false
+        properties:
+          path:   { $ref: "#/$defs/PathPattern" }
+          equals: {}
+      - type: object
+        required: [ path, in ]
+        additionalProperties: false
+        properties:
+          path: { $ref: "#/$defs/PathPattern" }
+          in:   { type: array, minItems: 1 }
+      - type: object
+        required: [ path, exists ]
+        additionalProperties: false
+        properties:
+          path:   { $ref: "#/$defs/PathPattern" }
+          exists: { type: boolean }
+
+  ConstraintUnused:
+    type: object
+    required: [ kind, path, refs ]
+    additionalProperties: false
+    properties:
+      kind: { const: unused }
+      path: { $ref: "#/$defs/PathPattern" }
+      refs:
+        type: array
+        minItems: 1
+        items: { $ref: "#/$defs/Identifier" }

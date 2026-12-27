@@ -1,0 +1,1098 @@
+# 复合组件 + 展示/操作类原子
+# 引用：ldc:common#Style, actionRef, field, column
+componentDefs:
+  - type: FilterBar
+    version: 1
+    label: FilterBar
+    category: 复合组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: false
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onQuery
+        - onReset
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        fields:
+          type: array
+          of:
+            type: ref
+            ref: ldc:common#Field
+          extensions:
+            x-ui:
+              group: 内容
+              widget: table
+              order: 1
+              label: 筛选字段
+              columns:
+                - name
+                - label
+                - widget
+          default: []
+        actions:
+          type: array
+          of:
+            type: ref
+            ref: ldc:common#ActionRef
+          extensions:
+            x-ui:
+              group: 内容
+              widget: tags
+              order: 2
+              label: 操作按钮
+              options:
+                - Query
+                - Reset
+                - Create
+                - Edit
+                - View
+                - Delete
+                - Export
+                - Custom
+          default:
+            - Query
+            - Reset
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Table
+    version: 1
+    label: Table
+    category: 复合组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onRowClick
+        - onPageChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        bind:
+          type: string
+          extensions:
+            x-ui:
+              group: 数据
+              widget: text
+              order: 1
+              label: 绑定数据源
+          default: ""
+        columns:
+          type: array
+          of:
+            type: ref
+            ref: ldc:common#Column
+          extensions:
+            x-ui:
+              group: 内容
+              widget: table
+              order: 2
+              label: 表格列
+              columns:
+                - key
+                - title
+                - render
+          default: []
+        rowActions:
+          type: array
+          of:
+            type: object
+            fields:
+              label:
+                type: string
+                required: true
+              action:
+                type: string
+                required: true
+              when:
+                type: string
+            additionalProperties: false
+          extensions:
+            x-ui:
+              group: 内容
+              widget: table
+              order: 3
+              label: 行操作
+              columns:
+                - label
+                - action
+                - when
+          default: []
+        pagination:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 行为
+              widget: switch
+              order: 4
+              label: 分页
+          default: true
+        size:
+          type: enum
+          enum:
+            - small
+            - middle
+            - large
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 5
+              label: 尺寸
+        rowKey:
+          type: string
+          extensions:
+            x-ui:
+              group: 数据
+              widget: text
+              order: 6
+              label: 行主键 rowKey
+              placeholder: id
+        emptyState:
+          type: object
+          fields:
+            text:
+              type: string
+              extensions:
+                x-ui:
+                  group: 内容
+                  widget: text
+                  order: 1
+                  label: 空态文案
+              default: 暂无数据
+            action:
+              type: ref
+              ref: ldc:common#ActionRef
+          additionalProperties: false
+          extensions:
+            x-ui:
+              group: 内容
+              widget: group
+              order: 7
+              label: 空状态
+        loading:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 8
+              label: 加载中
+          default: false
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Modal
+    version: 1
+    label: Modal
+    category: 复合组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots:
+        - header
+        - footer
+      events:
+        - onOk
+        - onCancel
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        title:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标题
+          default: 弹窗
+        width:
+          type: number
+          extensions:
+            x-ui:
+              group: 布局
+              widget: number
+              order: 2
+              label: 宽度(px)
+          default: 520
+        centered:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 3
+              label: 垂直居中
+          default: false
+        maskClosable:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 行为
+              widget: switch
+              order: 4
+              label: 点遮罩关闭
+          default: true
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Descriptions
+    version: 1
+    label: Descriptions
+    category: 复合组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: false
+      style: true
+      bindable: true
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        bind:
+          type: string
+          extensions:
+            x-ui:
+              group: 数据
+              widget: text
+              order: 1
+              label: 绑定数据源
+          default: ""
+        columns:
+          type: array
+          of:
+            type: ref
+            ref: ldc:common#Column
+          extensions:
+            x-ui:
+              group: 内容
+              widget: table
+              order: 2
+              label: 描述项
+              columns:
+                - key
+                - title
+                - render
+          default: []
+        column:
+          type: integer
+          minimum: 1
+          maximum: 4
+          extensions:
+            x-ui:
+              group: 布局
+              widget: number
+              order: 3
+              label: 列数
+          default: 3
+        layout:
+          type: enum
+          enum:
+            - horizontal
+            - vertical
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 4
+              label: 排列
+        bordered:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 5
+              label: 带边框
+          default: false
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Steps
+    version: 1
+    label: Steps 步骤条
+    category: 复合组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        current:
+          type: integer
+          minimum: 0
+          extensions:
+            x-ui:
+              group: 状态
+              widget: number
+              order: 1
+              label: 当前步骤
+          default: 0
+        size:
+          type: enum
+          enum:
+            - small
+            - default
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 2
+              label: 尺寸
+        items:
+          type: array
+          of:
+            type: object
+            fields:
+              title:
+                type: string
+                required: true
+              description:
+                type: string
+            additionalProperties: false
+          extensions:
+            x-ui:
+              group: 内容
+              widget: table
+              order: 3
+              label: 步骤项
+              columns:
+                - title
+                - description
+          default:
+            - title: 第一步
+            - title: 第二步
+            - title: 第三步
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Tree
+    version: 1
+    label: Tree 树形控件
+    category: 复合组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: false
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onSelect
+        - onCheck
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        bind:
+          type: string
+          extensions:
+            x-ui:
+              group: 数据
+              widget: text
+              order: 1
+              label: 绑定数据源
+          default: ""
+        checkable:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 行为
+              widget: switch
+              order: 2
+              label: 可勾选
+          default: false
+        showLine:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 3
+              label: 连接线
+          default: false
+        showIcon:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 4
+              label: 显示图标
+          default: true
+        defaultExpandAll:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 行为
+              widget: switch
+              order: 5
+              label: 默认展开全部
+          default: false
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  # ===== ??/????? =====
+  - type: Button
+    version: 1
+    label: Button 按钮
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: false
+      slots: []
+      events:
+        - onClick
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 按钮文案
+              placeholder: 按钮
+          default: 按钮
+        type:
+          type: enum
+          enum:
+            - default
+            - primary
+            - dashed
+            - text
+            - link
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 2
+              label: 类型
+          default: default
+        size:
+          type: enum
+          enum:
+            - small
+            - middle
+            - large
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 3
+              label: 尺寸
+          default: middle
+        block:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 4
+              label: 块级按钮
+          default: false
+        danger:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 5
+              label: 危险按钮
+          default: false
+        loading:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 6
+              label: 加载中
+          default: false
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 7
+              label: 禁用
+          default: false
+        onClick:
+          type: string
+          extensions:
+            x-ui:
+              group: 事件
+              widget: text
+              order: 8
+              label: 点击动作
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Tag
+    version: 1
+    label: Tag 标签
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onClose
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 文案
+          default: 标签
+        color:
+          type: enum
+          enum:
+            - ""
+            - blue
+            - green
+            - red
+            - orange
+            - purple
+            - gold
+            - cyan
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 2
+              label: 预设色
+          default: blue
+        closable:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 行为
+              widget: switch
+              order: 3
+              label: 可关闭
+          default: false
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Avatar
+    version: 1
+    label: Avatar 头像
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        text:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 文字
+              placeholder: U
+          default: U
+        imageUrl:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 2
+              label: 图片地址
+              placeholder: https://（留空则显示文字头像）
+        size:
+          type: enum
+          enum:
+            - small
+            - default
+            - large
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 3
+              label: 尺寸
+          default: default
+        shape:
+          type: enum
+          enum:
+            - circle
+            - square
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 4
+              label: 形状
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Badge
+    version: 1
+    label: Badge 徽标
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        text:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 文案
+          default: 99+
+        status:
+          type: enum
+          enum:
+            - ""
+            - success
+            - processing
+            - default
+            - error
+            - warning
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 2
+              label: 状态点
+          default: ""
+        dot:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 3
+              label: 小红点
+          default: false
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Alert
+    version: 1
+    label: Alert 警告提示
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: false
+      slots: []
+      events:
+        - onClose
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        title:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标题
+          default: 提示
+        message:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 2
+              label: 内容
+        type:
+          type: enum
+          enum:
+            - success
+            - info
+            - warning
+            - error
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 3
+              label: 类型
+          default: info
+        showIcon:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 4
+              label: 显示图标
+          default: true
+        closable:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 行为
+              widget: switch
+              order: 5
+              label: 可关闭
+          default: false
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Progress
+    version: 1
+    label: Progress 进度条
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        percent:
+          type: number
+          minimum: 0
+          maximum: 100
+          extensions:
+            x-ui:
+              group: 数据
+              widget: number
+              order: 1
+              label: 百分比
+          default: 60
+        status:
+          type: enum
+          enum:
+            - ""
+            - success
+            - exception
+            - active
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 2
+              label: 状态
+          default: active
+        showInfo:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 3
+              label: 显示数值
+          default: true
+        size:
+          type: enum
+          enum:
+            - small
+            - default
+            - large
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 4
+              label: 尺寸
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Image
+    version: 1
+    label: Image 图片
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        src:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 图片地址
+          default: ""
+        alt:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 2
+              label: 替代文本
+          default: ""
+        width:
+          type: number
+          minimum: 1
+          extensions:
+            x-ui:
+              group: 布局
+              widget: number
+              order: 3
+              label: 宽度
+          default: 120
+        preview:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 行为
+              widget: switch
+              order: 4
+              label: 可预览
+          default: true
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Statistic
+    version: 1
+    label: Statistic 统计数值
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        title:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标题
+          default: 总数
+        value:
+          type: number
+          extensions:
+            x-ui:
+              group: 数据
+              widget: number
+              order: 2
+              label: 数值
+          default: 0
+        precision:
+          type: integer
+          minimum: 0
+          maximum: 6
+          extensions:
+            x-ui:
+              group: 数据
+              widget: number
+              order: 3
+              label: 小数位
+          default: 0
+        prefix:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 4
+              label: 前缀
+        suffix:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 5
+              label: 后缀
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Typography
+    version: 1
+    label: Typography 排版
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        text:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 文本内容
+          default: 文本内容
+        variant:
+          type: enum
+          enum:
+            - text
+            - title
+            - paragraph
+            - link
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 2
+              label: 类型
+          default: text
+        strong:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 3
+              label: 加粗
+          default: false
+        italic:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 4
+              label: 斜体
+          default: false
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false
+  - type: Drawer
+    version: 1
+    label: Drawer 抽屉
+    category: 复合组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots:
+        - header
+        - footer
+      events:
+        - onClose
+    propsType:
+      type: object
+      fields:
+        title:
+          type: string
+        width:
+          type: number
+        placement:
+          type: enum
+          enum:
+            - left
+            - right
+            - top
+            - bottom
+        maskClosable:
+          type: boolean
+        style:
+          type: ref
+          ref: ldc:common#Style
+      additionalProperties: false

@@ -1,0 +1,9 @@
+# adc.config.yaml
+adc-config: "0.1"
+
+specDirs:
+  - ./schemas
+
+mappings:
+  cds:component-defs: ./schemas/cds.adc.yaml
+  ldc:common: ./schemas/common.adc.yaml
