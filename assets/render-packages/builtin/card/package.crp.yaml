@@ -1,0 +1,20 @@
+crp_version: "0.1.0"
+id: "builtin:card"
+version: "1.0.0"
+component:
+  type: Card
+  version: 1
+bindings:
+  props: [title, bordered, shadow, hoverable, style]
+  children: true
+  slots: [footer]
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/default.html
+    styles: [styles/default.css]
+  outlined:
+    label: 描边
+    template: templates/outlined.html
+    styles: [styles/outlined.css]

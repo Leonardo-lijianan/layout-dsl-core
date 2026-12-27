@@ -1,0 +1,200 @@
+adc-version: "0.1"
+id: "ldc:schema"
+version: "0.1.0"
+
+imports:
+  - "cds:component-defs"
+  - "crp:render-package"
+
+root:
+  type: object
+  fields:
+    ldc_version: { type: string, pattern: '^\d+\.\d+\.\d+$', required: true }
+    version:     { type: string, pattern: '^\d+\.\d+\.\d+$', required: true }
+    meta:        { type: ref, ref: LdcMeta, required: true }
+    permissions: { type: array, of: { type: string } }
+    state:       { type: map, of: { type: ref, ref: StateDef } }
+    # 排版树：参与文档流的节点树根（原 components / componentDefs）
+    layout:      { type: ref, ref: LdcNode, required: true }
+    # 浮层区：不挂进文档流，按 id 引用（原 modals）
+    overlays:    { type: array, of: { type: ref, ref: LdcNode } }
+    actions:     { type: map, of: { type: ref, ref: ActionDef } }
+    dicts:       { type: ref, ref: Dicts }
+    renderers:   { type: map, of: { type: ref, ref: RendererSelection } }
+  additionalProperties: false
+
+types:
+  Dicts:
+    type: object
+    additionalProperties:
+      type: array
+      of:
+        type: object
+        fields:
+          label: { type: string, required: true }
+          value: { type: dynamic, required: true }
+          color: { type: string }
+
+  RendererSelection:
+    type: object
+    fields:
+      package: { type: string, minLength: 1, required: true }
+      version: { type: string, pattern: '^\d+\.\d+\.\d+$', required: true }
+      variant: { type: string, minLength: 1, required: true }
+    additionalProperties: false
+
+  LdcMeta:
+    type: object
+    fields:
+      name:        { type: string, minLength: 1, required: true }
+      title:       { type: string }
+      description: { type: string }
+      author:      { type: string }
+      tags:        { type: array, of: { type: string } }
+      style:       { type: object }
+    additionalProperties: true
+
+  LdcNode:
+    type: object
+    fields:
+      id:       { type: string, minLength: 1, required: true }
+      type:     { type: string, minLength: 1, required: true }
+      props:    { type: object }
+      children: { type: array, of: { type: ref, ref: LdcNode } }
+      slots:    { type: object, additionalProperties: { type: array, of: { type: ref, ref: LdcNode } } }
+      visible:  { type: union, union: [ { type: boolean }, { type: string } ] }
+    additionalProperties: false
+
+  StateDef:
+    type: object
+    fields:
+      source:   { type: string, minLength: 1, required: true }
+      params:   { type: object }
+      default:  { type: dynamic }
+      lazy:     { type: boolean }
+      autoLoad: { type: boolean }
+    additionalProperties: false
+
+  ActionDef:
+    type: union
+    union:
+      - { type: ref, ref: ActionOpenOverlay }
+      - { type: ref, ref: ActionCloseOverlay }
+      - { type: ref, ref: ActionConfirm }
+      - { type: ref, ref: ActionCall }
+      - { type: ref, ref: ActionReload }
+      - { type: ref, ref: ActionNavigate }
+
+  ActionOpenOverlay:
+    type: object
+    fields:
+      type:   { type: const, const: "openOverlay", required: true }
+      # to 指向 overlays[].id
+      to:     { type: string, minLength: 1, required: true }
+      params: { type: object }
+    additionalProperties: false
+
+  ActionCloseOverlay:
+    type: object
+    fields:
+      type: { type: const, const: "closeOverlay", required: true }
+      # 不填关当前层，填了关指定层
+      to: { type: string, minLength: 1 }
+    additionalProperties: false
+
+  ActionConfirm:
+    type: object
+    fields:
+      type:     { type: const, const: "confirm", required: true }
+      message:  { type: string, required: true }
+      onOk:     { type: ref, ref: ActionDef }
+      onCancel: { type: ref, ref: ActionDef }
+    additionalProperties: false
+
+  ActionCall:
+    type: object
+    fields:
+      type: { type: const, const: "call", required: true }
+      api:  { type: string, minLength: 1, required: true }
+      params: { type: object }
+      then:
+        type: union
+        union:
+          - { type: string }
+          - { type: ref, ref: ActionDef }
+    additionalProperties: false
+
+  ActionReload:
+    type: object
+    fields:
+      type:   { type: const, const: "reload", required: true  }
+      target: { type: string }
+    additionalProperties: false
+
+  ActionNavigate:
+    type: object
+    fields:
+      type: { type: const, const: "navigate", required: true }
+      to:   { type: string, required: true }
+    additionalProperties: false
+
+targets:
+  state: { source: /state, selector: key }
+  action: { source: /actions, selector: key }
+  # props.dict → dicts
+  dict: { source: /dicts, selector: key }
+  # action.to → overlays[].id
+  overlay: { source: /overlays, selector: field, field: id }
+  component: { source: "cds:component-defs#componentDefs", selector: field, field: type }
+
+# 节点 id 全局唯一
+
+refs:
+  # props.bind → state
+  - path: "/**/props/**/bind"
+    target: state
+  # props.fields[].dict / props.columns[].dict → dicts
+  - path: "/**/props/**/dict"
+    target: dict
+  # 对象形式的 ActionRef.action → actions
+  - path: "/**/props/**/actions/*/action"
+    target: action
+  - path: "/**/props/**/rowActions/*/action"
+    target: action
+  # openOverlay.to / closeOverlay.to → overlays[].id
+  - path: "/actions/*/to"
+    target: overlay
+    when:
+      field: type
+      in: [openOverlay, closeOverlay]
+
+constraints:
+  - kind: unique
+    path: /layout/**/id
+    scope: doc
+  - kind: unique
+    path: /overlays/**/id
+    scope: doc
+
+  - kind: polymorphic
+    target: /**/props
+    by: type
+    table:
+      target: component
+      propsType: propsType
+      defaults: defaults
+    mergeDefaults: true
+
+  - kind: gate
+    target: /**/children
+    by: type
+    source: component
+    field: capabilities.container
+    policy: allowWhenTrue
+
+  - kind: gate
+    target: /**/slots
+    by: type
+    source: component
+    field: capabilities.slots
+    policy: keysSubset

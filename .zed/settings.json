@@ -3,10 +3,16 @@
     "yaml-language-server": {
       "settings": {
         "yaml": {
-          "schemaStore": { "enable": false },
+          "schemaStore": {
+            "enable": false
+          },
           "schemas": {
-            "packages/any-dsl-core/assets/adc/schemas/adc.schema.yaml": ["**/*.adc.yaml"],
-            "packages/any-dsl-core/assets/adc/schemas/adc.config.schema.yaml": ["**/adc.config.yaml"]
+            "./node_modules/any-dsl-core/assets/schemas/adc.schema.yaml": [
+              "**/*.adc.yaml"
+            ],
+            "./node_modules/any-dsl-core/assets/schemas/adc.config.schema.yaml": [
+              "**/adc.config.yaml"
+            ]
           }
         }
       }

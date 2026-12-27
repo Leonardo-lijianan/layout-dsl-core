@@ -1,0 +1,23 @@
+crp_version: "0.1.0"
+id: "builtin:tag"
+version: "1.0.0"
+component:
+  type: Tag
+  version: 1
+bindings:
+  props: [label, color, style]
+  slots: []
+defaultVariant: blue
+variants:
+  neutral:
+    label: 中性
+    template: templates/tag.html
+    styles: [styles/base.css, styles/neutral.css]
+  blue:
+    label: 蓝色
+    template: templates/tag.html
+    styles: [styles/base.css, styles/blue.css]
+  green:
+    label: 绿色
+    template: templates/tag.html
+    styles: [styles/base.css, styles/green.css]

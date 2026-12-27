@@ -1,0 +1,53 @@
+adc-version: "0.1"
+id: "crp:render-package"
+version: "0.1.0"
+
+imports:
+  - "cds:component-defs"
+
+root:
+  type: object
+  fields:
+    crp_version: { type: string, pattern: '^\d+\.\d+\.\d+$', required: true }
+    id: { type: string, pattern: '^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$', required: true }
+    version: { type: string, pattern: '^\d+\.\d+\.\d+$', required: true }
+    component: { type: ref, ref: ComponentBinding, required: true }
+    bindings: { type: ref, ref: TemplateBindings, required: true }
+    defaultVariant: { type: string, minLength: 1, required: true }
+    variants: { type: map, of: { type: ref, ref: RenderVariant }, required: true }
+  additionalProperties: false
+
+types:
+  ComponentBinding:
+    type: object
+    fields:
+      type: { type: string, pattern: '^[A-Z][A-Za-z0-9]*$', required: true }
+      version: { type: integer, minimum: 1, required: true }
+    additionalProperties: false
+
+  TemplateBindings:
+    type: object
+    fields:
+      props: { type: array, of: { type: string }, uniqueItems: true, required: true }
+      children: { type: boolean }
+      slots: { type: array, of: { type: string }, uniqueItems: true, required: true }
+    additionalProperties: false
+
+  RenderVariant:
+    type: object
+    fields:
+      label: { type: string, minLength: 1, required: true }
+      template: { type: string, minLength: 1, required: true }
+      styles: { type: array, of: { type: string }, required: true }
+    additionalProperties: false
+
+targets:
+  component:
+    source: "cds:component-defs#componentDefs"
+    selector: field
+    field: type
+
+refs:
+  - path: /component/type
+    target: component
+    required: true

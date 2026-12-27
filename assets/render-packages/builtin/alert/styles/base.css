@@ -1,0 +1,41 @@
+.alert {
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: 8px;
+}
+
+.alert:not(.is-not-showIcon)::before {
+  display: inline-block;
+  margin-right: 8px;
+  content: "i";
+  font-weight: 700;
+}
+
+.alert.type--success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.alert.type--warning {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.alert.type--error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.alert__title {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: 650;
+}
+
+.alert__message {
+  margin: 0;
+  opacity: 0.85;
+}

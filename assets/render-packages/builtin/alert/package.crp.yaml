@@ -1,0 +1,27 @@
+crp_version: "0.1.0"
+id: "builtin:alert"
+version: "1.0.0"
+component:
+  type: Alert
+  version: 1
+bindings:
+  props: [title, message, type, showIcon, style]
+  slots: []
+defaultVariant: info
+variants:
+  info:
+    label: 信息
+    template: templates/alert.html
+    styles: [styles/base.css, styles/info.css]
+  success:
+    label: 成功
+    template: templates/alert.html
+    styles: [styles/base.css, styles/success.css]
+  warning:
+    label: 警告
+    template: templates/alert.html
+    styles: [styles/base.css, styles/warning.css]
+  error:
+    label: 错误
+    template: templates/alert.html
+    styles: [styles/base.css, styles/error.css]

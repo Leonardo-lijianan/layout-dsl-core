@@ -1,0 +1,40 @@
+.card {
+  overflow: hidden;
+  border: 2px solid #8492ef;
+  border-radius: 12px;
+  background: #f9faff;
+}
+
+.card.is-not-bordered {
+  border-color: transparent;
+}
+
+.card.is-shadow {
+  box-shadow: 0 4px 14px rgb(66 82 170 / 12%);
+}
+
+.card.is-hoverable {
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.card.is-hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(66 82 170 / 18%);
+}
+
+.card > header {
+  padding: 12px 14px;
+  border-bottom: 1px solid #dfe4ff;
+  background: #eef0ff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card__body,
+.card__footer {
+  padding: 12px 14px;
+}
+
+.card__footer:empty {
+  display: none;
+}

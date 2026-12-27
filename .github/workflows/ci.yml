@@ -12,29 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - name: Install dependencies
+        run: |
+          # Link the sibling package while any-dsl-core is unpublished; otherwise install from the registry.
+          if [ -d ../any-dsl-core ]; then
+            (cd ../any-dsl-core && npm ci && npm run build)
+            npm install --no-save ../any-dsl-core
+          else
+            npm install
+          fi
       - run: npm run check
       - run: npm test
-      - name: Validate pull request commit subjects
-        if: github.event_name == 'pull_request'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: npm run lint:commits -- --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
-      - name: Validate pushed commit subjects
-        if: github.event_name == 'push'
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-          COMMIT_SHA: ${{ github.sha }}
-        run: |
-          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
-            npm run lint:commits -- --last --verbose
-          else
-            npm run lint:commits -- --from "$BEFORE_SHA" --to "$COMMIT_SHA" --verbose
-          fi

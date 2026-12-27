@@ -1,0 +1,199 @@
+# projects/example.ldc.yaml
+# 新规则示例：layout(排版树) + overlays(浮层区) + state/actions/dicts/permissions
+ldc_version: "0.1.0"           # 必填，LDC 契约版本
+version: "1.0.0"                # 必填 语义化版本
+
+# ---------- meta ----------
+meta:                            # 必填；required:[name]，其余可选、additionalProperties:true
+  name: admin-default           # 必填
+  title: 管理后台 - 用户管理
+  description: 覆盖新规则全部字段的示例页面
+  author: Leonardo
+  tags: [admin, user, demo]
+  style:                        # 可选 任意对象
+    maxWidth: 1200
+    theme: light
+  extraNote: 自定义字段也允许    # additionalProperties:true 生效
+
+# ---------- permissions ----------
+permissions:                     # 可选 string[]
+  - user:read
+  - user:create
+  - user:update
+  - user:delete
+
+# ---------- state ----------
+state:                           # 可选；value 为 stateDef
+  list:                          # 表格数据源
+    source: api.user.list
+    params: { pageSize: 20 }
+    default: []
+    lazy: false
+    autoLoad: true
+  detail:                        # 详情数据源（弹窗用）
+    source: api.user.detail
+    params: { id: "${row.id}" }
+    lazy: true
+    autoLoad: false
+  form:                          # 表单数据源
+    source: api.user.form
+    default: { name: "", phone: "" }
+  advForm:                       # 高级筛选表单数据源
+    source: api.user.advFilter
+    params: { keyword: "" }
+
+# ---------- dicts ----------
+dicts:                           # 可选；每项 [{label,value,color}]
+  orderStatus:
+    - { label: 待付款, value: 0, color: orange }
+    - { label: 已付款, value: 1, color: green }
+    - { label: 已取消, value: 2, color: red }
+  gender:
+    - { label: 男, value: M }
+    - { label: 女, value: F }
+
+# ---------- 渲染包 ----------
+renderers:
+  Card:
+    package: builtin:card
+    version: "1.0.0"
+    variant: outlined
+  Button:
+    package: builtin:button
+    version: "1.0.0"
+    variant: primary
+  Alert:
+    package: builtin:alert
+    version: "1.0.0"
+    variant: info
+  Tag:
+    package: builtin:tag
+    version: "1.0.0"
+    variant: blue
+
+# ---------- actions ----------
+actions:                         # 可选；value 为 actionDef(oneOf 6 种)
+  doSearch:
+    type: call
+    api: api.user.search
+    params: { kw: "${kw}" }
+    then: reloadList
+  reloadList:
+    type: reload
+    target: tb
+  goDetail:
+    type: navigate
+    to: /user/detail
+  confirmDelete:
+    type: confirm
+    message: 确认删除该条记录？
+    onOk: { type: call, api: api.user.delete }
+    onCancel: { type: closeOverlay }
+  openUserForm:
+    type: openOverlay
+    to: userForm                 # → overlays[].id
+    params: { id: "${row.id}" }
+  openUserDetail:               # 新增：指向 userDetail 浮层
+    type: openOverlay
+    to: userDetail
+  closeUserForm:
+    type: closeOverlay
+    to: userForm                 # 新增：指定关哪层
+
+# ---------- layout 排版树 ----------
+# 必填；单根 ldcNode，参与文档流
+layout:
+  id: page
+  type: Row
+  props: {}
+  children:
+    - id: bar
+      type: FilterBar
+      props:
+        fields:
+          - { name: kw, label: 关键字, widget: Input }
+          - { name: status, label: 状态, widget: Select, dict: orderStatus }
+        actions:
+          - { label: 新建, action: openUserForm }
+          - { label: 查询, action: doSearch }
+    - id: tb
+      type: Table
+      props:
+        bind: list               # → state.list
+        columns:
+          - { key: name, title: 姓名 }
+          - { key: phone, title: 手机号 }
+          - { key: status, title: 状态, dict: orderStatus }
+          - { key: act, title: 操作 }
+        rowActions:
+          - { label: 查看, action: openUserDetail }
+          - { label: 编辑, action: openUserForm }
+          - { label: 删除, action: confirmDelete }
+      visible: true             # 可选 boolean
+    # slots 示例（ldcNode 可选字段）
+    - id: extra
+      type: Card
+      props: { title: 渲染包示例 }
+      children:
+        - id: demo-alert
+          type: Alert
+          props:
+            title: 可配置的提示样式
+            message: 这个节点由 Alert 渲染包提供 HTML 与 CSS。
+        - id: demo-tag
+          type: Tag
+          props: { label: 示例标签 }
+      slots:
+        footer:
+          - id: tip
+            type: Typography
+            props: { text: '共 {{total}} 条' }
+            visible: "state.list.length>0"   # 可选 string 表达式
+          - id: demo-button
+            type: Button
+            props: { label: 示例按钮 }
+
+# ---------- overlays 浮层区 ----------
+# 可选；不挂文档流，按 id 引用。每项就是 ldcNode
+overlays:
+  - id: userDetail              # openOverlay.to 指向此 id
+    type: Modal
+    props:
+      title: 用户详情           # 旧 modalDef 的提权字段，现收进 props
+      width: 720
+      centered: true
+      maskClosable: false
+    children:
+      - id: d-main
+        type: Descriptions
+        props:
+          bind: detail
+          columns:
+            - { key: name, title: 姓名 }
+            - { key: phone, title: 手机号 }
+            - { key: status, title: 状态, dict: orderStatus }
+
+  - id: userForm
+    type: Modal
+    props: { title: 编辑用户, width: 520 }
+    children:
+      - id: f-main
+        type: Form
+        props:
+          bind: form
+          layout: vertical
+          fields:
+            - { name: name, label: 姓名, widget: Input, required: true }
+            - { name: phone, label: 手机号, widget: Input }
+            - { name: gender, label: 性别, widget: Radio, dict: gender }
+
+  - id: filterDrawer
+    type: Drawer
+    props: { title: 高级筛选, width: 360, placement: right }
+    children:
+      - id: df
+        type: Form
+        props:
+          bind: advForm
+          fields:
+            - { name: date, label: 日期, widget: DatePicker }

@@ -1,0 +1,71 @@
+.button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button.type--default {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #334155;
+}
+
+.button.type--primary {
+  border-color: #4f46e5;
+  background: #4f46e5;
+  color: #fff;
+}
+
+.button.type--dashed {
+  border-style: dashed;
+  background: #fff;
+  color: #334155;
+}
+
+.button.type--text,
+.button.type--link {
+  border-color: transparent;
+  background: transparent;
+  color: #4f46e5;
+}
+
+.button.size--small {
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+.button.size--large {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 13px;
+}
+
+.button.is-block {
+  width: 100%;
+}
+
+.button.is-danger {
+  border-color: #dc2626;
+  background: #dc2626;
+  color: #fff;
+}
+
+.button.is-loading {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button:hover {
+  filter: brightness(0.97);
+}

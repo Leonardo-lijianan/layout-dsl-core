@@ -1,36 +1,49 @@
 {
-  "name": "layout-dsl-core-workspace",
-  "version": "1.0.0",
-  "private": true,
-  "workspaces": [
-    "packages/any-dsl-core",
-    "packages/layout-dsl-core"
+  "name": "layout-dsl-core",
+  "version": "0.1.0",
+  "description": "Layout DSL validation built on any-dsl-core",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    },
+    "./assets/*": "./assets/*"
+  },
+  "bin": {
+    "ldc-validate": "./bin/ldc-validate.mjs"
+  },
+  "files": [
+    "dist/",
+    "assets/",
+    "bin/",
+    "docs/project-and-code-conventions.md"
   ],
   "scripts": {
-    "build": "npm run build --workspace=any-dsl-core && npm run build --workspace=layout-dsl-core",
-    "test": "npm run build && npm run test --workspace=layout-dsl-core",
-    "lint:commits": "commitlint",
-    "hooks:install": "git config core.hooksPath .githooks",
-    "gen:types": "npm run gen:types --workspace=any-dsl-core",
-    "gen:core": "npm run gen:core --workspace=any-dsl-core",
-    "validate:adc": "npm run validate:adc --workspace=any-dsl-core --",
-    "validate:ldc": "npm run validate:ldc --workspace=layout-dsl-core --",
-    "start": "npm run start --workspace=layout-dsl-core",
-    "bs": "npm run build && npm run start",
-    "dev": "npm run dev --workspace=any-dsl-core",
-    "lint": "biome lint packages",
-    "format:check": "biome format packages",
-    "format": "biome format --write packages",
-    "check": "biome check packages",
-    "check:fix": "biome check --write packages"
-  },
-  "devDependencies": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build",
+    "validate:ldc": "node bin/ldc-validate.mjs",
+    "init:lsp": "adc-init-lsp",
+    "start": "node bin/ldc-validate.mjs test/projects/example.ldc.yaml",
+    "lint": "biome lint .",
+    "format:check": "biome format .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "check:fix": "biome check --write ."
+ },
+ "dependencies": {
+   "any-dsl-core": "0.1.0"
+ },
+ "devDependencies": {
     "@biomejs/biome": "^2.6.12",
-    "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
     "@types/node": "^26.6.12",
-    "@types/yaml": "^1.9.6",
-    "json-schema-to-typescript": "^16.0.0",
     "typescript": "^7.0.2"
   }
 }
