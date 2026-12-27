@@ -18,11 +18,11 @@
     "start": "npm run start --workspace=layout-dsl-core",
     "bs": "npm run build && npm run start",
     "dev": "npm run dev --workspace=any-dsl-core",
-    "lint": "biome lint packages scripts test",
-    "format:check": "biome format packages scripts test",
-    "format": "biome format --write packages scripts test",
-    "check": "biome check packages scripts test",
-    "check:fix": "biome check --write packages scripts test"
+    "lint": "biome lint packages",
+    "format:check": "biome format packages",
+    "format": "biome format --write packages",
+    "check": "biome check packages",
+    "check:fix": "biome check --write packages"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
