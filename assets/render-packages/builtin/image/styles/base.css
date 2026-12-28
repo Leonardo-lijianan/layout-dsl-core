@@ -1,0 +1,14 @@
+.image {
+  display: inline-block;
+  margin: 0;
+}
+
+.image__img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.image.is-preview .image__img {
+  cursor: zoom-in;
+}

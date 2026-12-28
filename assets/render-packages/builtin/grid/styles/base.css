@@ -1,0 +1,44 @@
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+.grid.direction--column {
+  grid-auto-flow: row;
+}
+
+.grid.direction--row {
+  grid-auto-flow: column;
+}
+
+.grid.justify--center {
+  justify-content: center;
+}
+
+.grid.justify--flex-start {
+  justify-content: start;
+}
+
+.grid.justify--flex-end {
+  justify-content: end;
+}
+
+.grid.justify--space-between {
+  justify-content: space-between;
+}
+
+.grid.justify--space-around {
+  justify-content: space-around;
+}
+
+.grid.justify--space-evenly {
+  justify-content: space-evenly;
+}
+
+.grid.align--center {
+  align-items: center;
+}
+
+.grid.align--stretch {
+  align-items: stretch;
+}

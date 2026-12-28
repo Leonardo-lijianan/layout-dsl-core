@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdir, readFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import test from 'node:test';
@@ -54,15 +54,14 @@ async function getBundledInputs(projectSource) {
         new URL(import.meta.resolve('any-dsl-core/assets/schemas/core.adc.yaml')),
         'utf8',
       ).then((source) => ({ fileName: 'core.adc.yaml', source })),
-      readSource('schemas/common.adc.yaml'),
-      readSource('schemas/cds.adc.yaml'),
+      readSource('schemas/ccl.adc.yaml'),
       readSource('schemas/crp.adc.yaml'),
       readSource('schemas/ldc.adc.yaml'),
     ]),
     componentCatalogs: await Promise.all([
-      readSource('components/builtin/composite.cds.yaml'),
-      readSource('components/builtin/form.cds.yaml'),
-      readSource('components/builtin/layout.cds.yaml'),
+      readSource('components/builtin/composite.ccl.yaml'),
+      readSource('components/builtin/form.ccl.yaml'),
+      readSource('components/builtin/layout.ccl.yaml'),
     ]),
     renderPackages: await Promise.all(['card', 'button', 'alert', 'tag'].map(readRenderPackage)),
   };
@@ -95,7 +94,7 @@ test('reports schema failures and duplicate component definitions in memory', as
     ...inputs,
     componentCatalogs: [
       ...inputs.componentCatalogs,
-      { fileName: 'duplicate.cds.yaml', source: inputs.componentCatalogs[0].source },
+      { fileName: 'duplicate.ccl.yaml', source: inputs.componentCatalogs[0].source },
     ],
   });
   assert.ok(duplicateResult.issues.some((issue) => issue.code === 'duplicate-component-type'));
@@ -238,4 +237,35 @@ test('validates project state, dict, action, and overlay references', async () =
       (issue) => issue.code === 'reference-not-found' && issue.message.includes('missingAdvForm'),
     ),
   );
+});
+
+test('reports matching Node and browser locations for a missing reference', async () => {
+  const projectSource = (await readFile(projectUrl, 'utf8')).replace(
+    'bind: advForm',
+    'bind: advForm666',
+  );
+  const browserResult = validateLdcProjectSource(await getBundledInputs(projectSource));
+  const browserIssue = browserResult.issues.find(
+    (issue) => issue.code === 'reference-not-found' && issue.message.includes('advForm666'),
+  );
+  assert.ok(browserIssue);
+  assert.equal(browserIssue.source?.line, 197);
+  assert.equal(browserIssue.source?.column, 17);
+
+  const temporaryDirectory = await mkdtemp(join(tmpdir(), 'ldc-location-'));
+  try {
+    const projectPath = join(temporaryDirectory, 'example.ldc.yaml');
+    await writeFile(projectPath, projectSource, 'utf8');
+    const nodeResult = await validateLdcProjectFile(projectPath, {
+      rootDir: temporaryDirectory,
+    });
+    const nodeIssue = nodeResult.issues.find(
+      (issue) => issue.code === 'reference-not-found' && issue.message.includes('advForm666'),
+    );
+    assert.ok(nodeIssue);
+    assert.equal(nodeIssue.source?.line, browserIssue.source?.line);
+    assert.equal(nodeIssue.source?.column, browserIssue.source?.column);
+  } finally {
+    await rm(temporaryDirectory, { recursive: true, force: true });
+  }
 });

@@ -1,0 +1,36 @@
+.modal {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.modal.is-centered {
+  align-items: center;
+  min-height: 100vh;
+}
+
+.modal__dialog {
+  width: min(100%, 520px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 18%);
+}
+
+.modal__title {
+  margin: 0;
+  padding: 14px 16px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.modal__body {
+  padding: 14px 16px;
+}
+
+.modal__footer {
+  padding: 12px 16px;
+  border-top: 1px solid #edf0f5;
+}

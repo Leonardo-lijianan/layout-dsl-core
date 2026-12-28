@@ -5,15 +5,16 @@ import {
   validateDocuments,
   validateSpecReferences,
 } from 'any-dsl-core/browser';
-import { findDuplicateComponents } from './component-catalog-validator.js';
-import type { ParsedRenderPackage } from './component-render-package-validator.js';
-import { validateRenderPackageRelations } from './component-render-package-validator.js';
+import type { ComponentCatalogSource } from './ccl/browser.js';
+import { CCL_SPEC_ID, findDuplicateComponents } from './ccl/browser.js';
+import type { ParsedRenderPackage, RenderPackageSource } from './render-package/browser.js';
+import {
+  RENDER_PACKAGE_SPEC_ID,
+  validateRenderPackageRelations,
+} from './render-package/browser.js';
 import type { LdcValidationResult } from './types/model.js';
-import type { LdcRenderPackageSource } from './types/render-package.js';
 
 const LDC_SPEC_ID = 'ldc:schema';
-const CDS_SPEC_ID = 'cds:component-defs';
-const CRP_SPEC_ID = 'crp:render-package';
 
 interface LdcSourceFile {
   fileName: string;
@@ -23,8 +24,8 @@ interface LdcSourceFile {
 interface LdcBrowserValidationOptions {
   project: LdcSourceFile;
   specs: readonly LdcSourceFile[];
-  componentCatalogs: readonly LdcSourceFile[];
-  renderPackages?: readonly LdcRenderPackageSource[];
+  componentCatalogs: readonly ComponentCatalogSource[];
+  renderPackages?: readonly RenderPackageSource[];
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -58,8 +59,8 @@ function validateLdcProjectSource(options: LdcBrowserValidationOptions): LdcVali
     specFiles.set(bundle.value.id, sourceFile.fileName);
     specBundles.set(bundle.value.id, bundle);
   }
-  if (!specs.has(LDC_SPEC_ID) || !specs.has(CDS_SPEC_ID)) {
-    throw new Error('Bundled specs must include the LDC schema and component definitions schema');
+  if (!specs.has(LDC_SPEC_ID) || !specs.has(CCL_SPEC_ID)) {
+    throw new Error('Bundled specs must include the LDC schema and component catalog schema');
   }
 
   const loaded: LoadResult = {
@@ -72,7 +73,7 @@ function validateLdcProjectSource(options: LdcBrowserValidationOptions): LdcVali
   const catalogBundles = options.componentCatalogs.map(({ source }) => parseYamlSource(source));
   const componentDocuments = catalogBundles.map((bundle, index) =>
     loadedDocument(
-      CDS_SPEC_ID,
+      CCL_SPEC_ID,
       bundle,
       options.componentCatalogs[index]?.fileName ?? '<component-catalog>',
     ),
@@ -85,11 +86,11 @@ function validateLdcProjectSource(options: LdcBrowserValidationOptions): LdcVali
     }),
   );
   const targetCatalog = {
-    specId: CDS_SPEC_ID,
+    specId: CCL_SPEC_ID,
     value: { componentDefs },
   };
   const renderPackageDocuments = renderPackageBundles.map(({ source, bundle }) =>
-    loadedDocument(CRP_SPEC_ID, bundle, source.fileName),
+    loadedDocument(RENDER_PACKAGE_SPEC_ID, bundle, source.fileName),
   );
   const duplicateIssues = findDuplicateComponents(
     catalogBundles,
@@ -117,9 +118,9 @@ function validateLdcProjectSource(options: LdcBrowserValidationOptions): LdcVali
 }
 
 export type {
-  LdcRenderPackageFile,
-  LdcRenderPackageManifest,
-  LdcRenderPackageSource,
-} from './types/render-package.js';
+  RenderPackageFile as LdcRenderPackageFile,
+  RenderPackageManifest as LdcRenderPackageManifest,
+  RenderPackageSource as LdcRenderPackageSource,
+} from './render-package/browser.js';
 export type { LdcBrowserValidationOptions, LdcSourceFile };
 export { validateLdcProjectSource };

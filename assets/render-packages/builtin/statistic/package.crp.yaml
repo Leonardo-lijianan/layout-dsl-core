@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:statistic"
+version: "1.0.0"
+component:
+  type: Statistic
+  version: 1
+bindings:
+  props: [title, value, precision, prefix, suffix, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/statistic.html
+    styles: [styles/base.css]

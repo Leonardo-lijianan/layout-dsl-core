@@ -1,0 +1,15 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form.layout--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.form.layout--inline {
+  flex-direction: row;
+  align-items: center;
+}

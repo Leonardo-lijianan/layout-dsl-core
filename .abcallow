@@ -1,0 +1,16 @@
+# .abcallow — abc 命令白名单
+# 一行一条完整命令；argv 逐 token 精确匹配，无通配符、无前缀匹配。
+# 可选前缀：[server] 默认后台 / [task] 前台任务 / [oneshot] 短命令（默认）。
+# 修改后无需重启 bridge。
+# 注意：以下是模板默认放行项，空项目建议只留 node --version / git status，其余删掉。
+# 放行 npm test / npm run build / npm run dev 等于允许 AI 跑项目里任意同名脚本。
+
+[oneshot] node --version
+[oneshot] git status
+[oneshot] git diff
+[oneshot] git log --oneline -20
+
+[task] npm test
+[task] npm run build
+
+[server] npm run dev

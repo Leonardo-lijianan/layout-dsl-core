@@ -1,0 +1,19 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field__label {
+  color: #475569;
+  font-size: 12px;
+}
+
+.rate {
+  color: #f59e0b;
+  letter-spacing: 2px;
+}
+
+.rate.is-disabled {
+  opacity: 0.55;
+}

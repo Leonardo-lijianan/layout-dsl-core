@@ -1,0 +1,16 @@
+crp_version: "0.1.0"
+id: "builtin:col"
+version: "1.0.0"
+component:
+  type: Col
+  version: 1
+bindings:
+  props: [style]
+  children: true
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/col.html
+    styles: [styles/base.css]

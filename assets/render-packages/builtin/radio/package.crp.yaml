@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:radio"
+version: "1.0.0"
+component:
+  type: Radio
+  version: 1
+bindings:
+  props: [label, options, disabled, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/radio.html
+    styles: [styles/base.css]

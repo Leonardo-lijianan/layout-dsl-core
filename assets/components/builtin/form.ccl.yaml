@@ -1,0 +1,766 @@
+# 表单组件 + 输入类原子
+# 引用：Style, field, actionRef
+componentDefs:
+  - type: Form
+    version: 1
+    label: Form
+    category: 复合组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onSubmit
+        - onReset
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        bind:
+          type: string
+          extensions:
+            x-ui:
+              group: 数据
+              widget: text
+              order: 1
+              label: 绑定数据源
+          default: form
+        layout:
+          type: enum
+          enum:
+            - vertical
+            - horizontal
+            - inline
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 2
+              label: 布局
+          default: vertical
+        fields:
+          type: array
+          of:
+            type: ref
+            ref: Field
+          extensions:
+            x-ui:
+              group: 内容
+              widget: table
+              order: 3
+              label: 表单字段
+              columns:
+                - name
+                - label
+                - widget
+                - required
+          default: []
+        actions:
+          type: array
+          of:
+            type: ref
+            ref: ActionRef
+          extensions:
+            x-ui:
+              group: 内容
+              widget: tags
+              order: 4
+              label: 操作按钮
+              options:
+                - Query
+                - Reset
+                - Create
+                - Edit
+                - View
+                - Delete
+                - Export
+                - Custom
+          default: []
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Input
+    version: 1
+    label: Input 输入框
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标签
+          default: 字段
+        placeholder:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 2
+              label: 占位
+        maxLength:
+          type: integer
+          minimum: 1
+          extensions:
+            x-ui:
+              group: 校验
+              widget: number
+              order: 3
+              label: 最大长度
+        allowClear:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 4
+              label: 可清空
+          default: false
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 5
+              label: 禁用
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: InputNumber
+    version: 1
+    label: InputNumber 数字输入
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标签
+          default: 数值
+        min:
+          type: number
+          extensions:
+            x-ui:
+              group: 校验
+              widget: number
+              order: 2
+              label: 最小值
+          default: 0
+        max:
+          type: number
+          extensions:
+            x-ui:
+              group: 校验
+              widget: number
+              order: 3
+              label: 最大值
+          default: 100
+        step:
+          type: number
+          extensions:
+            x-ui:
+              group: 校验
+              widget: number
+              order: 4
+              label: 步长
+          default: 1
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 5
+              label: 禁用
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: TextArea
+    version: 1
+    label: TextArea 多行文本
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标签
+          default: 备注
+        rows:
+          type: integer
+          minimum: 1
+          maximum: 20
+          extensions:
+            x-ui:
+              group: 布局
+              widget: number
+              order: 2
+              label: 行数
+          default: 3
+        maxLength:
+          type: integer
+          minimum: 1
+          extensions:
+            x-ui:
+              group: 校验
+              widget: number
+              order: 3
+              label: 最大长度
+        placeholder:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 4
+              label: 占位
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 5
+              label: 禁用
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Select
+    version: 1
+    label: Select 选择器
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标签
+          default: 字段
+        options:
+          type: string
+          extensions:
+            x-ui:
+              group: 数据
+              widget: text
+              order: 2
+              label: 选项(dict)
+              placeholder: $dict.userRole
+          default: $dict.default
+        mode:
+          type: enum
+          enum:
+            - ""
+            - multiple
+            - tags
+          extensions:
+            x-ui:
+              group: 样式
+              widget: select
+              order: 3
+              label: 模式
+        allowClear:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 4
+              label: 可清空
+          default: false
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 5
+              label: 禁用
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Radio
+    version: 1
+    label: Radio 单选
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标签
+          default: 单选
+        options:
+          type: string
+          extensions:
+            x-ui:
+              group: 数据
+              widget: text
+              order: 2
+              label: 选项(dict)
+              placeholder: $dict.yesNo
+          default: "[]"
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 3
+              label: 禁用
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Checkbox
+    version: 1
+    label: Checkbox 多选框
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标签
+          default: 多选框
+        options:
+          type: string
+          extensions:
+            x-ui:
+              group: 数据
+              widget: text
+              order: 2
+              label: 选项(dict)
+              placeholder: $dict.tags
+          default: "[]"
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 3
+              label: 禁用
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: DatePicker
+    version: 1
+    label: DatePicker 日期
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标签
+          default: 日期
+        showTime:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 2
+              label: 带时间
+          default: false
+        format:
+          type: string
+          extensions:
+            x-ui:
+              group: 样式
+              widget: text
+              order: 3
+              label: 格式
+              placeholder: YYYY-MM-DD
+        range:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 4
+              label: 区间选择
+          default: false
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 5
+              label: 禁用
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Switch
+    version: 1
+    label: Switch 开关
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标签
+          default: 开关
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 2
+              label: 禁用
+          default: false
+        loading:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 3
+              label: 加载中
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Slider
+    version: 1
+    label: Slider 滑动输入条
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标签
+          default: 比例
+        min:
+          type: number
+          extensions:
+            x-ui:
+              group: 校验
+              widget: number
+              order: 2
+              label: 最小值
+          default: 0
+        max:
+          type: number
+          extensions:
+            x-ui:
+              group: 校验
+              widget: number
+              order: 3
+              label: 最大值
+          default: 100
+        step:
+          type: number
+          extensions:
+            x-ui:
+              group: 校验
+              widget: number
+              order: 4
+              label: 步长
+          default: 1
+        range:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 5
+              label: 双滑块
+          default: false
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 6
+              label: 禁用
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Rate
+    version: 1
+    label: Rate 评分
+    category: 原子组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 标签
+          default: 评分
+        count:
+          type: integer
+          minimum: 1
+          maximum: 10
+          extensions:
+            x-ui:
+              group: 样式
+              widget: number
+              order: 2
+              label: 星数
+          default: 5
+        allowHalf:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 3
+              label: 允许半星
+          default: false
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 4
+              label: 禁用
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Upload
+    version: 1
+    label: Upload 上传
+    category: 复合组件
+    capabilities:
+      container: false
+      layout: false
+      atomic: false
+      style: true
+      bindable: true
+      slots: []
+      events:
+        - onChange
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        label:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 按钮文案
+          default: 上传
+        multiple:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 行为
+              widget: switch
+              order: 2
+              label: 多文件
+          default: false
+        accept:
+          type: string
+          extensions:
+            x-ui:
+              group: 行为
+              widget: text
+              order: 3
+              label: 接受类型
+              placeholder: .png,.jpg
+          default: ""
+        maxCount:
+          type: integer
+          minimum: 1
+          extensions:
+            x-ui:
+              group: 校验
+              widget: number
+              order: 4
+              label: 最大数量
+        disabled:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 状态
+              widget: switch
+              order: 5
+              label: 禁用
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false

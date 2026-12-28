@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:progress"
+version: "1.0.0"
+component:
+  type: Progress
+  version: 1
+bindings:
+  props: [percent, status, showInfo, size, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/progress.html
+    styles: [styles/base.css]

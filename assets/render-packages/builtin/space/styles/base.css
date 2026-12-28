@@ -1,0 +1,40 @@
+.space {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.space.direction--column {
+  flex-direction: column;
+}
+
+.space.is-wrap {
+  flex-wrap: wrap;
+}
+
+.space.justify--center {
+  justify-content: center;
+}
+
+.space.justify--flex-end {
+  justify-content: flex-end;
+}
+
+.space.justify--space-between {
+  justify-content: space-between;
+}
+
+.space.align--center {
+  align-items: center;
+}
+
+.space.align--stretch {
+  align-items: stretch;
+}
+
+.space.align--flex-end {
+  align-items: flex-end;
+}
+
+.space.align--baseline {
+  align-items: baseline;
+}

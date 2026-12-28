@@ -2,7 +2,8 @@
 
 `layout-dsl-core` validates layout DSL project files and their component catalogs. It builds on
 `any-dsl-core` and keeps layout-specific schemas, built-in component definitions, and checks in
-this package.
+this package. The package also exposes the Component Catalog (CCL) and Component Render Package
+(CRP) modules through their own subpath entries.
 
 ## Install
 
@@ -24,10 +25,22 @@ for (const issue of result.issues) {
 }
 ```
 
-The package supplies its default ADC config, LDC spec, and built-in component catalogs.
+The package supplies its default ADC config, LDC spec, CCL spec, and built-in component catalogs.
 `rootDir` controls how the project file and explicitly provided paths are resolved; it defaults
 to the current working directory. The result includes validation `issues` and the number of
 loaded component definitions.
+
+## Module entries
+
+- `layout-dsl-core` / `layout-dsl-core/browser`: LDC project validation.
+- `layout-dsl-core/ccl` / `layout-dsl-core/ccl/browser`: Component Catalog spec id,
+  component-catalog loading (Node), duplicate component checks, and component catalog source types.
+- `layout-dsl-core/render-package` / `layout-dsl-core/render-package/browser`: render-package
+  loading (Node), render-package relation validation, and render-package types.
+
+The Component Catalog schema `ccl.adc.yaml` imports only the ADC core schema for its `TypeNode`
+references. The render-package schema depends on Component Catalog, and the LDC schema combines
+Component Catalog and render-package with layout-specific project rules.
 
 For browser callers, use the `layout-dsl-core/browser` entry with YAML sources already loaded in
 memory:
@@ -37,22 +50,23 @@ import { validateLdcProjectSource } from 'layout-dsl-core/browser';
 
 const result = validateLdcProjectSource({
   project: { fileName: 'layout.ldc.yaml', source: projectYaml },
-  specs: bundledAdcAndLdcSpecSources,
+  specs: bundledAdcLdcCclCrpSpecSources,
   componentCatalogs: bundledComponentCatalogSources,
 });
 ```
 
-This API performs no filesystem access. The caller supplies the ADC/LDC spec and component
-catalog source strings, for example by bundling the package YAML assets with Vite. Internally it
+This API performs no filesystem access. The caller supplies the ADC, LDC, CCL, and CRP spec
+sources, component-catalog sources, and optionally render-package sources, for example by
+bundling the package YAML assets with Vite. Internally it
 uses `any-dsl-core/browser` for the shared ADC parsing and validation helpers; the browser entry
 adds LDC-specific validation without duplicating the generic checker or importing Node.js loaders.
 
 ## Component render packages
 
 A component render package (CRP) provides HTML-fragment templates and CSS variants for one version
-of a CDS component. Each package directory contains `package.crp.yaml`, `templates/`, `styles/`,
-and optional `assets/`. The manifest is validated against `crp.adc.yaml`; component definitions
-remain in CDS catalogs.
+of a Component Catalog (CCL) component. Each package directory contains `package.crp.yaml`,
+`templates/`, `styles/`, and optional `assets/`. The manifest is validated against `crp.adc.yaml`;
+component definitions remain in CCL catalogs.
 
 Templates bind text with `data-crp-prop="title"`, the `style` object with
 `data-crp-style="style"`, boolean/enum properties to CSS classes with `data-crp-class`, and boolean

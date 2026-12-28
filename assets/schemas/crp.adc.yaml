@@ -3,7 +3,7 @@ id: "crp:render-package"
 version: "0.1.0"
 
 imports:
-  - "cds:component-defs"
+  - "ccl:components"
 
 root:
   type: object
@@ -43,7 +43,7 @@ types:
 
 targets:
   component:
-    source: "cds:component-defs#componentDefs"
+    source: "ccl:components#componentDefs"
     selector: field
     field: type
 

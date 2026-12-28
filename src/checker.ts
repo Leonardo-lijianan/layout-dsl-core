@@ -3,15 +3,22 @@ import { fileURLToPath } from 'node:url';
 import type { ValidationDocument } from 'any-dsl-core';
 import { createAdcRuntime, loadedDocument } from 'any-dsl-core';
 import { parseYamlSource } from 'any-dsl-core/browser';
-import { findDuplicateComponents } from './component-catalog-validator.js';
-import type { ParsedRenderPackage } from './component-render-package-validator.js';
-import { validateRenderPackageRelations } from './component-render-package-validator.js';
-import { loadComponentCatalog, loadComponentCatalogFiles, loadLdcProjectFile } from './loader.js';
-import { loadRenderPackageDirectory } from './render-package-loader.js';
+import {
+  CCL_SPEC_ID,
+  findDuplicateComponents,
+  loadComponentCatalog,
+  loadComponentCatalogFiles,
+} from './ccl/index.js';
+import { loadLdcProjectFile } from './loader.js';
+import type { ParsedRenderPackage } from './render-package/index.js';
+import {
+  loadRenderPackageDirectory,
+  RENDER_PACKAGE_SPEC_ID,
+  validateRenderPackageRelations,
+} from './render-package/index.js';
 import type { LdcOptions, LdcValidationResult } from './types/model.js';
 
 const LDC_SPEC_ID = 'ldc:schema';
-const CDS_SPEC_ID = 'cds:component-defs';
 const DEFAULT_CONFIG_PATH = fileURLToPath(new URL('../assets/adc.config.yaml', import.meta.url));
 const DEFAULT_LDC_SPEC_PATH = fileURLToPath(
   new URL('../assets/schemas/ldc.adc.yaml', import.meta.url),
@@ -58,14 +65,14 @@ async function validateLdcProjectFile(
     await Promise.all(renderPackageDirectories.map(loadRenderPackageDirectory))
   ).flat();
   const componentDocuments: ValidationDocument[] = catalogBundles.map((bundle, index) =>
-    loadedDocument(CDS_SPEC_ID, bundle, catalogPaths[index] ?? componentDir),
+    loadedDocument(CCL_SPEC_ID, bundle, catalogPaths[index] ?? componentDir),
   );
   const renderPackageBundles: ParsedRenderPackage[] = renderPackageSources.map((source) => ({
     source,
     bundle: parseYamlSource(source.source),
   }));
   const renderPackageDocuments: ValidationDocument[] = renderPackageBundles.map(
-    ({ source, bundle }) => loadedDocument('crp:render-package', bundle, source.fileName),
+    ({ source, bundle }) => loadedDocument(RENDER_PACKAGE_SPEC_ID, bundle, source.fileName),
   );
 
   const componentDefs = catalogBundles.flatMap((bundle) => {
@@ -74,7 +81,7 @@ async function validateLdcProjectFile(
   });
   const combinedCatalog = { componentDefs };
   const targetCatalog = {
-    specId: CDS_SPEC_ID,
+    specId: CCL_SPEC_ID,
     value: combinedCatalog,
   };
   const duplicateIssues = findDuplicateComponents(catalogBundles, catalogPaths);

@@ -1,0 +1,16 @@
+crp_version: "0.1.0"
+id: "builtin:table"
+version: "1.0.0"
+component:
+  type: Table
+  version: 1
+bindings:
+  props: [columns, rowActions, rowKey, pagination, size, loading, emptyState, style]
+  children: true
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/table.html
+    styles: [styles/base.css]

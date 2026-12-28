@@ -33,6 +33,22 @@
       "types": "./dist/browser.d.ts",
       "import": "./dist/browser.js"
     },
+    "./ccl": {
+      "types": "./dist/ccl/index.d.ts",
+      "import": "./dist/ccl/index.js"
+    },
+    "./ccl/browser": {
+      "types": "./dist/ccl/browser.d.ts",
+      "import": "./dist/ccl/browser.js"
+    },
+    "./render-package": {
+      "types": "./dist/render-package/index.d.ts",
+      "import": "./dist/render-package/index.js"
+    },
+    "./render-package/browser": {
+      "types": "./dist/render-package/browser.d.ts",
+      "import": "./dist/render-package/browser.js"
+    },
     "./assets/*": "./assets/*"
   },
   "bin": {

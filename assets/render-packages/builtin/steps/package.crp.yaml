@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:steps"
+version: "1.0.0"
+component:
+  type: Steps
+  version: 1
+bindings:
+  props: [current, size, items, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/steps.html
+    styles: [styles/base.css]

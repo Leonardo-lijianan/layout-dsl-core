@@ -1,0 +1,20 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field__label {
+  color: #475569;
+  font-size: 12px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 12px;
+  color: #1e293b;
+}
+
+.radio-group.is-disabled {
+  opacity: 0.55;
+}

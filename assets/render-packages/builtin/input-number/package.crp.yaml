@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:input-number"
+version: "1.0.0"
+component:
+  type: InputNumber
+  version: 1
+bindings:
+  props: [label, min, max, step, disabled, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/input-number.html
+    styles: [styles/base.css]

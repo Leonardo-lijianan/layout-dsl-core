@@ -1,0 +1,15 @@
+.tree {
+  color: #1e293b;
+  font-size: 12px;
+}
+
+.tree__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree.is-showLine .tree__list {
+  border-left: 1px solid #e2e8f0;
+  padding-left: 8px;
+}

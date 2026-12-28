@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:badge"
+version: "1.0.0"
+component:
+  type: Badge
+  version: 1
+bindings:
+  props: [text, status, dot, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/badge.html
+    styles: [styles/base.css]

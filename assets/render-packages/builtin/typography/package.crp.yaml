@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:typography"
+version: "1.0.0"
+component:
+  type: Typography
+  version: 1
+bindings:
+  props: [text, variant, strong, italic, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/typography.html
+    styles: [styles/base.css]

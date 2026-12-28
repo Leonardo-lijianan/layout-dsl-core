@@ -1,0 +1,16 @@
+crp_version: "0.1.0"
+id: "builtin:drawer"
+version: "1.0.0"
+component:
+  type: Drawer
+  version: 1
+bindings:
+  props: [title, width, placement, maskClosable, style]
+  children: true
+  slots: [header, footer]
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/drawer.html
+    styles: [styles/base.css]

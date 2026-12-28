@@ -1,0 +1,16 @@
+crp_version: "0.1.0"
+id: "builtin:modal"
+version: "1.0.0"
+component:
+  type: Modal
+  version: 1
+bindings:
+  props: [title, width, centered, maskClosable, style]
+  children: true
+  slots: [header, footer]
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/modal.html
+    styles: [styles/base.css]

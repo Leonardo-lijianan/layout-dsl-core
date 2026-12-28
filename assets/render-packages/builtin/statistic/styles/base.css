@@ -1,0 +1,26 @@
+.statistic {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #1e293b;
+}
+
+.statistic__title {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.statistic__value {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.statistic__prefix,
+.statistic__suffix {
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+}

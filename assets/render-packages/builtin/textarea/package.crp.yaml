@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:textarea"
+version: "1.0.0"
+component:
+  type: TextArea
+  version: 1
+bindings:
+  props: [label, rows, maxLength, placeholder, disabled, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/textarea.html
+    styles: [styles/base.css]

@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:descriptions"
+version: "1.0.0"
+component:
+  type: Descriptions
+  version: 1
+bindings:
+  props: [columns, column, layout, bordered, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/descriptions.html
+    styles: [styles/base.css]

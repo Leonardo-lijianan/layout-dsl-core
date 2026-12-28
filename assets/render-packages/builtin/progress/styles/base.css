@@ -1,0 +1,43 @@
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.progress__bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.progress__bar::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 100%;
+  background: #4f46e5;
+}
+
+.progress.status--success .progress__bar::after {
+  background: #16a34a;
+}
+
+.progress.status--exception .progress__bar::after {
+  background: #dc2626;
+}
+
+.progress.size--small .progress__bar {
+  height: 4px;
+}
+
+.progress.size--large .progress__bar {
+  height: 12px;
+}
+
+.progress.is-not-showInfo .progress__info {
+  display: none;
+}

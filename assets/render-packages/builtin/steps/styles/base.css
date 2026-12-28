@@ -1,0 +1,24 @@
+.steps {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #475569;
+  font-size: 12px;
+}
+
+.steps__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.steps__item--current {
+  color: #4f46e5;
+  font-weight: 650;
+}
+
+.steps.is-small .steps__item {
+  font-size: 11px;
+}

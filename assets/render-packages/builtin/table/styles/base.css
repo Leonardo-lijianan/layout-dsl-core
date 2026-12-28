@@ -1,0 +1,26 @@
+.table {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid #dce2ec;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.table__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.table__head {
+  background: #f8fafc;
+  color: #475569;
+}
+
+.table.is-small .table__table {
+  font-size: 11px;
+}
+
+.table.is-loading {
+  opacity: 0.6;
+}

@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:select"
+version: "1.0.0"
+component:
+  type: Select
+  version: 1
+bindings:
+  props: [label, options, mode, allowClear, disabled, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/select.html
+    styles: [styles/base.css]

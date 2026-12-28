@@ -3,7 +3,7 @@ id: "ldc:schema"
 version: "0.1.0"
 
 imports:
-  - "cds:component-defs"
+  - "ccl:components"
   - "crp:render-package"
 
 root:
@@ -145,7 +145,7 @@ targets:
   dict: { source: /dicts, selector: key }
   # action.to → overlays[].id
   overlay: { source: /overlays, selector: field, field: id }
-  component: { source: "cds:component-defs#componentDefs", selector: field, field: type }
+  component: { source: "ccl:components#componentDefs", selector: field, field: type }
 
 # 节点 id 全局唯一
 

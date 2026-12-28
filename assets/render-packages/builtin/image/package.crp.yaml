@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:image"
+version: "1.0.0"
+component:
+  type: Image
+  version: 1
+bindings:
+  props: [src, alt, width, preview, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/image.html
+    styles: [styles/base.css]

@@ -1,0 +1,15 @@
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tabs__nav {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #dce2ec;
+}
+
+.tabs__panel {
+  padding: 8px 0;
+}

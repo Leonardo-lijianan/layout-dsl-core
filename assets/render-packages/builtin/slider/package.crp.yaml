@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:slider"
+version: "1.0.0"
+component:
+  type: Slider
+  version: 1
+bindings:
+  props: [label, min, max, step, range, disabled, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/slider.html
+    styles: [styles/base.css]

@@ -5,7 +5,7 @@ component:
   type: Alert
   version: 1
 bindings:
-  props: [title, message, type, showIcon, style]
+  props: [title, message, type, showIcon, closable, style]
   slots: []
 defaultVariant: info
 variants:

@@ -5,7 +5,7 @@ component:
   type: Tag
   version: 1
 bindings:
-  props: [label, color, style]
+  props: [label, color, closable, style]
   slots: []
 defaultVariant: blue
 variants:

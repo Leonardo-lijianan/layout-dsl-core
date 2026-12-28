@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:divider"
+version: "1.0.0"
+component:
+  type: Divider
+  version: 1
+bindings:
+  props: [title, dashed, orientation, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/divider.html
+    styles: [styles/base.css]

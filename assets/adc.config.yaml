@@ -5,5 +5,4 @@ specDirs:
   - ./schemas
 
 mappings:
-  cds:component-defs: ./schemas/cds.adc.yaml
-  ldc:common: ./schemas/common.adc.yaml
+  ccl:components: ./schemas/ccl.adc.yaml

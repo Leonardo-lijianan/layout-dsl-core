@@ -1,0 +1,521 @@
+# 排版组件 + 布局原子
+# 引用：Style
+componentDefs:
+  - type: Grid
+    version: 1
+    label: Grid 栅格
+    category: 排版组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        columns:
+          type: integer
+          minimum: 1
+          maximum: 4
+          extensions:
+            x-ui:
+              group: 布局
+              widget: number
+              order: 1
+              label: 列数(1-4)
+          default: 2
+        gutter:
+          type: string
+          extensions:
+            x-ui:
+              group: 布局
+              widget: text
+              order: 2
+              label: 间距 gutter
+              placeholder: 如 16 或 16,24
+        justify:
+          type: enum
+          enum:
+            - flex-start
+            - center
+            - flex-end
+            - space-between
+            - space-around
+            - space-evenly
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 3
+              label: 主轴对齐
+        align:
+          type: enum
+          enum:
+            - stretch
+            - flex-start
+            - center
+            - flex-end
+            - baseline
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 4
+              label: 交叉轴对齐
+        wrap:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 布局
+              widget: switch
+              order: 5
+              label: 自动换行
+          default: true
+        direction:
+          type: enum
+          enum:
+            - row
+            - column
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 6
+              label: 布局方向
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Card
+    version: 1
+    label: Card 卡片
+    category: 排版组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots:
+        - footer
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        title:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 1
+              label: 卡片标题
+          default: 卡片
+        bordered:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 2
+              label: 显示边框
+          default: true
+        shadow:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 3
+              label: 卡片阴影
+          default: false
+        hoverable:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 4
+              label: 可悬浮
+          default: false
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Row
+    version: 1
+    label: Row 横向
+    category: 排版组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        gutter:
+          type: string
+          extensions:
+            x-ui:
+              group: 布局
+              widget: text
+              order: 1
+              label: 间距 gutter
+              placeholder: 如 16 或 16,24
+        justify:
+          type: enum
+          enum:
+            - flex-start
+            - center
+            - flex-end
+            - space-between
+            - space-around
+            - space-evenly
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 2
+              label: 主轴对齐
+        align:
+          type: enum
+          enum:
+            - stretch
+            - flex-start
+            - center
+            - flex-end
+            - baseline
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 3
+              label: 交叉轴对齐
+        wrap:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 布局
+              widget: switch
+              order: 4
+              label: 自动换行
+          default: true
+        direction:
+          type: enum
+          enum:
+            - row
+            - column
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 5
+              label: 布局方向
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Col
+    version: 1
+    label: Col 列(1-12)
+    category: 排版组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        span:
+          type: integer
+          minimum: 1
+          maximum: 12
+          extensions:
+            x-ui:
+              group: 栅格
+              widget: number
+              order: 1
+              label: 栅格跨度(1-12)
+          default: 6
+        offset:
+          type: integer
+          minimum: 0
+          maximum: 11
+          extensions:
+            x-ui:
+              group: 栅格
+              widget: number
+              order: 2
+              label: 偏移 offset
+          default: 0
+        order:
+          type: integer
+          extensions:
+            x-ui:
+              group: 栅格
+              widget: number
+              order: 3
+              label: 排序 order
+          default: 0
+        xs:
+          type: integer
+          minimum: 0
+          maximum: 12
+          extensions:
+            x-ui:
+              group: 响应式
+              widget: number
+              order: 4
+              label: 响应式 xs
+        sm:
+          type: integer
+          minimum: 0
+          maximum: 12
+          extensions:
+            x-ui:
+              group: 响应式
+              widget: number
+              order: 5
+              label: 响应式 sm
+        md:
+          type: integer
+          minimum: 0
+          maximum: 12
+          extensions:
+            x-ui:
+              group: 响应式
+              widget: number
+              order: 6
+              label: 响应式 md
+        lg:
+          type: integer
+          minimum: 0
+          maximum: 12
+          extensions:
+            x-ui:
+              group: 响应式
+              widget: number
+              order: 7
+              label: 响应式 lg
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Space
+    version: 1
+    label: Space 间距
+    category: 排版组件
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        size:
+          type: string
+          extensions:
+            x-ui:
+              group: 布局
+              widget: text
+              order: 1
+              label: 间距
+              placeholder: small / middle / large / 24
+        gutter:
+          type: string
+          extensions:
+            x-ui:
+              group: 布局
+              widget: text
+              order: 2
+              label: 间距 gutter
+              placeholder: 如 16 或 16,24
+        justify:
+          type: enum
+          enum:
+            - flex-start
+            - center
+            - flex-end
+            - space-between
+            - space-around
+            - space-evenly
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 3
+              label: 主轴对齐
+        align:
+          type: enum
+          enum:
+            - stretch
+            - flex-start
+            - center
+            - flex-end
+            - baseline
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 4
+              label: 交叉轴对齐
+        wrap:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 布局
+              widget: switch
+              order: 5
+              label: 自动换行
+          default: true
+        direction:
+          type: enum
+          enum:
+            - row
+            - column
+          extensions:
+            x-ui:
+              group: 布局
+              widget: select
+              order: 6
+              label: 布局方向
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Divider
+    version: 1
+    label: Divider 分割线
+    category: 布局原子
+    capabilities:
+      container: false
+      layout: false
+      atomic: true
+      style: true
+      bindable: false
+      slots: []
+      events: []
+    defaults: {}
+    propsType:
+      type: object
+      fields:
+        orientation:
+          type: enum
+          enum:
+            - left
+            - center
+            - right
+          extensions:
+            x-ui:
+              group: 内容
+              widget: select
+              order: 1
+              label: 文案位置
+        dashed:
+          type: boolean
+          extensions:
+            x-ui:
+              group: 样式
+              widget: switch
+              order: 2
+              label: 虚线
+          default: false
+        title:
+          type: string
+          extensions:
+            x-ui:
+              group: 内容
+              widget: text
+              order: 3
+              label: 文案
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false
+  - type: Tabs
+    version: 1
+    label: Tabs
+    category: 布局原子
+    capabilities:
+      container: true
+      layout: true
+      atomic: false
+      style: true
+      bindable: false
+      slots:
+        - tab
+      events:
+        - onChange
+    defaults:
+      slots:
+        tab: []
+    propsType:
+      type: object
+      fields:
+        items:
+          type: array
+          of:
+            type: object
+            fields:
+              key:
+                type: string
+                required: true
+              label:
+                type: string
+                required: true
+              disabled:
+                type: boolean
+            additionalProperties: false
+          extensions:
+            x-ui:
+              group: 内容
+              widget: table
+              order: 1
+              label: 标签页
+              columns:
+                - key
+                - label
+                - disabled
+          default:
+            - key: tab1
+              label: 标签一
+        activeKey:
+          type: string
+          extensions:
+            x-ui:
+              group: 状态
+              widget: text
+              order: 2
+              label: 当前标签 key
+        onChange:
+          type: string
+          extensions:
+            x-ui:
+              group: 事件
+              widget: text
+              order: 3
+              label: 切换回调动作
+        style:
+          type: ref
+          ref: Style
+      additionalProperties: false

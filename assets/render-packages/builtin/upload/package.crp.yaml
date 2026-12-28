@@ -1,0 +1,15 @@
+crp_version: "0.1.0"
+id: "builtin:upload"
+version: "1.0.0"
+component:
+  type: Upload
+  version: 1
+bindings:
+  props: [label, multiple, accept, maxCount, disabled, style]
+  slots: []
+defaultVariant: default
+variants:
+  default:
+    label: 默认
+    template: templates/upload.html
+    styles: [styles/base.css]

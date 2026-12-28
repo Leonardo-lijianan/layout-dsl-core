@@ -1,0 +1,28 @@
+.typography {
+  margin: 0;
+  color: #1e293b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.typography.variant--title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.typography.variant--paragraph {
+  font-size: 13px;
+}
+
+.typography.variant--link {
+  color: #4f46e5;
+  text-decoration: underline;
+}
+
+.typography.is-strong {
+  font-weight: 700;
+}
+
+.typography.is-italic {
+  font-style: italic;
+}

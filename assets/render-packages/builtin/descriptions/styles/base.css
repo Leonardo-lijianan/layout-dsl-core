@@ -1,0 +1,15 @@
+.descriptions {
+  font-size: 12px;
+}
+
+.descriptions.is-bordered .descriptions__grid {
+  border: 1px solid #dce2ec;
+  border-radius: 8px;
+}
+
+.descriptions__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px 16px;
+  padding: 12px;
+}

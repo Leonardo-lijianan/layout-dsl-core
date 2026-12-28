@@ -6,10 +6,12 @@
 
 ## 1. 职责与依赖
 
-- `layout-dsl-core` 定义布局 DSL 的项目、组件和目录语义。
+- `layout-dsl-core` 定义布局 DSL 的项目语义，并对外提供 LDC、Component Catalog（CCL）和
+  Component Render Package（CRP）模块。
 - ADC 负责通用 spec 加载、类型结构和约束校验；LDC 通过 `any-dsl-core` 的公开 API 调用
   这些能力，再实施布局领域校验。
-- 依赖只能从 LDC 指向 ADC，不能让 `any-dsl-core` 引入 LDC 语义。
+- CCL 只依赖 ADC 核心 spec 的 `TypeNode`，不依赖 LDC 或 CRP；CRP 依赖 CCL；LDC 使用
+  CCL 和 CRP。不能让 `any-dsl-core` 或 CCL 引入 LDC 语义。
 - LDC 源码和 CLI 应依赖 `any-dsl-core` 的 package 入口，不引用 ADC 内部实现文件。
 - 导入 LDC 库入口只使用公开 API，不应触发 CLI 或文件扫描。
 
@@ -19,8 +21,23 @@
 layout-dsl-core/
   src/
     index.ts
+    browser.ts
     checker.ts
     loader.ts
+    ccl/
+      index.ts
+      browser.ts
+      spec.ts
+      types.ts
+      loader.ts
+      validator.ts
+    render-package/
+      index.ts
+      browser.ts
+      spec.ts
+      types.ts
+      loader.ts
+      validator.ts
     types/
   assets/
     schemas/
@@ -32,24 +49,29 @@ layout-dsl-core/
   README.md
 ```
 
-当前 LDC 的 loader 和 checker 各由单个模块组成，因此文件保持平铺。只有当同职责模块
-形成内聚分组时才新增目录；不要为了追求解耦而创建空目录或多层包装。
+同职责的组件目录和渲染包代码分别放在 `ccl/` 和 `render-package/`；LDC 的 checker、loader
+保留在 `src/` 根部。不要为了追求解耦而创建空目录或多层包装。
 
-`index.ts` 是 LDC 的公开入口，只导出有意支持的 API。项目读取和组件目录加载留在 loader，
-项目组合及领域规则留在 checker；跨 package 调用通过 `any-dsl-core` 公共入口。
+`index.ts` / `browser.ts` 是 LDC 的 Node/浏览器公开入口；`ccl/index.ts`、`ccl/browser.ts`、
+`render-package/index.ts`、`render-package/browser.ts` 是对应的模块子入口。项目文件读取和
+组件目录加载留在各自 loader，项目组合及领域规则留在 checker；跨 package 调用通过
+`any-dsl-core` 公共入口。浏览器子入口不得引入 Node.js 模块。
 
 ## 3. 领域资源
 
-- LDC spec、CDS component spec、ADC 配置和内置组件定义放在 `assets/`。
+- LDC spec、CCL component spec、ADC 配置和内置组件目录放在 `assets/`。
+- `assets/schemas/ccl.adc.yaml` 的 spec id 是 `ccl:components`，只导入 `adc:core`；
+  `assets/adc.config.yaml` 将 `ccl:components` 映射到该文件。内置目录文件使用
+  `*.ccl.yaml` 后缀，组件属性中引用 CCL 本地类型，不再引用独立的 common spec。
 - 项目级规则放在 LDC checker；不要把组件命名、布局组合或其他 LDC 语义添加进 ADC schema
   或 `any-dsl-core` runtime。
 - 示例项目放在 `test/projects/`，是测试夹具，不作为公共 npm 资源发布；应始终符合当前 LDC
-  与 component schema。
+  与 CCL schema。
 - LDC 专属 API 和类型从 `src/index.ts` 导出；实现私有的类型留在使用它的模块中。
 
 ### Component props 类型
 
-在 `cds:component-defs` 中，`componentDef.propsType` 指向 ADC `TypeNode`，不是 JSON Schema。
+在 `ccl:components` 中，`componentDef.propsType` 指向 ADC `TypeNode`，不是 JSON Schema。
 `polymorphic` 约束据此取得组件的 props 类型，并使用该 spec 的 `types` 表继续递归校验；
 这属于 LDC 对通用 ADC 能力的使用方式，不应反向写进 ADC 核心规范。
 
