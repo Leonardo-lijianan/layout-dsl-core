@@ -2,6 +2,25 @@
   "name": "layout-dsl-core",
   "version": "0.1.0",
   "description": "Layout DSL validation built on any-dsl-core",
+  "license": "Apache-2.0",
+  "author": "Leonardo <3572113478@qq.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Leonardo-lijianan/layout-dsl-core.git"
+  },
+  "homepage": "https://github.com/Leonardo-lijianan/layout-dsl-core#readme",
+  "bugs": {
+    "url": "https://github.com/Leonardo-lijianan/layout-dsl-core/issues"
+  },
+  "keywords": [
+    "layout",
+    "layout-dsl",
+    "dsl",
+    "schema",
+    "yaml",
+    "validation",
+    "layout-dsl-core"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -25,6 +44,12 @@
     "bin/",
     "docs/project-and-code-conventions.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test",
