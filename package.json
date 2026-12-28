@@ -1,6 +1,6 @@
 {
   "name": "layout-dsl-core",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Layout DSL validation built on any-dsl-core",
   "license": "Apache-2.0",
   "author": "Leonardo <3572113478@qq.com>",
