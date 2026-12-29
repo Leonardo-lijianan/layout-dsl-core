@@ -5,7 +5,7 @@
   padding: 24px 0;
 }
 
-.modal.is-centered {
+.modal.centered {
   align-items: center;
   min-height: 100vh;
 }

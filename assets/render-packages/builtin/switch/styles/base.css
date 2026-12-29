@@ -20,6 +20,6 @@
   opacity: 0.55;
 }
 
-.switch.is-loading {
+.switch.loading {
   cursor: progress;
 }

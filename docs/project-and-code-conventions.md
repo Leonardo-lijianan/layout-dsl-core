@@ -4,6 +4,13 @@
 `any-dsl-core` 的公开 API；通用 `*.adc.yaml` 格式由 `any-dsl-core` 自己的文档定义。
 这里不使用跨项目相对链接，避免两个 package 拆成独立项目后链接失效。
 
+格式与兼容性文档：
+
+- [LDC 项目文件格式](./ldc-project-format.md)
+- [CCL 组件目录格式](./ccl-format.md)
+- [CRP 渲染包与模板语法](./crp-template-syntax.md)
+- [版本兼容性](./version-compatibility.md)
+
 ## 1. 职责与依赖
 
 - `layout-dsl-core` 定义布局 DSL 的项目语义，并对外提供 LDC、Component Catalog（CCL）和
@@ -67,6 +74,9 @@ layout-dsl-core/
   或 `any-dsl-core` runtime。
 - 示例项目放在 `test/projects/`，是测试夹具，不作为公共 npm 资源发布；应始终符合当前 LDC
   与 CCL schema。
+- CRP 模板只使用 `${...}` 插值、`crp-each`、`crp-if`/`crp-else-if`/`crp-else` 和原生
+  `<slot>`；不再支持 `data-crp-*`，manifest 也不再声明 `bindings.children`。组件能否带
+  `children`、可用哪些具名插槽由 CCL 的 `capabilities` 决定。
 - LDC 专属 API 和类型从 `src/index.ts` 导出；实现私有的类型留在使用它的模块中。
 
 ### Component props 类型

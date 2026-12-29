@@ -1,6 +1,6 @@
-crp_version: "0.1.0"
+crp_version: "0.2.0"
 id: "builtin:typography"
-version: "1.0.0"
+version: "2.0.0"
 component:
   type: Typography
   version: 1

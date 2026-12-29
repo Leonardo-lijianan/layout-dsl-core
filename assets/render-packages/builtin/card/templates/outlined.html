@@ -1,5 +1,5 @@
-<article class="card card--outlined" data-crp-style="style" data-crp-class="bordered shadow hoverable">
-  <header data-crp-prop="title"></header>
-  <div class="card__body" data-crp-children></div>
-  <footer class="card__footer" data-crp-slot="footer"></footer>
+<article class="card card--outlined ${crp.bordered} ${crp.shadow} ${crp.hoverable}" style="${crp.style}">
+  <header>${crp.title}</header>
+  <div class="card__body"><slot></slot></div>
+  <footer class="card__footer"><slot name="footer"></slot></footer>
 </article>

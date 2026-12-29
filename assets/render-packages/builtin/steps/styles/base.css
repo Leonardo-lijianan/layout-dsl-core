@@ -19,6 +19,6 @@
   font-weight: 650;
 }
 
-.steps.is-small .steps__item {
+.steps.size--small .steps__item {
   font-size: 11px;
 }

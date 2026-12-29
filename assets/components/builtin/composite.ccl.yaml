@@ -63,7 +63,7 @@ componentDefs:
           ref: Style
       additionalProperties: false
   - type: Table
-    version: 1
+    version: 2
     label: Table
     category: 复合组件
     capabilities:
@@ -191,14 +191,27 @@ componentDefs:
               order: 8
               label: 加载中
           default: false
+        rows:
+          type: array
+          of:
+            type: dynamic
+          extensions:
+            x-derived: true
+          default: []
+        total:
+          type: integer
+          extensions:
+            x-derived: true
+          default: 0
         style:
           type: ref
           ref: Style
       additionalProperties: false
   - type: Modal
-    version: 1
+    version: 2
     label: Modal
     category: 复合组件
+    overlay: true
     capabilities:
       container: true
       layout: true
@@ -1062,9 +1075,10 @@ componentDefs:
           ref: Style
       additionalProperties: false
   - type: Drawer
-    version: 1
+    version: 2
     label: Drawer 抽屉
     category: 复合组件
+    overlay: true
     capabilities:
       container: true
       layout: true

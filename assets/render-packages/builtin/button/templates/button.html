@@ -1,9 +1,8 @@
 <button
-  class="button"
+  class="button ${crp.type} ${crp.size} ${crp.block} ${crp.danger} ${crp.loading}"
   type="button"
-  data-crp-style="style"
-  data-crp-class="type size block danger loading"
-  data-crp-attr="disabled"
+  style="${crp.style}"
+  disabled="${crp.disabled}"
 >
-  <span data-crp-prop="label"></span>
+  <span>${crp.label}</span>
 </button>

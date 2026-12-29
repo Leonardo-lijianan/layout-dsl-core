@@ -6,7 +6,7 @@ import {
   validateSpecReferences,
 } from 'any-dsl-core/browser';
 import type { ComponentCatalogSource } from './ccl/browser.js';
-import { CCL_SPEC_ID, findDuplicateComponents } from './ccl/browser.js';
+import { CCL_SPEC_ID, findDuplicateComponents, validateOverlayPlacement } from './ccl/browser.js';
 import type { ParsedRenderPackage, RenderPackageSource } from './render-package/browser.js';
 import {
   RENDER_PACKAGE_SPEC_ID,
@@ -110,6 +110,13 @@ function validateLdcProjectSource(options: LdcBrowserValidationOptions): LdcVali
         options.project.fileName,
         componentDefs,
         renderPackageBundles,
+        specs.get(CCL_SPEC_ID)?.types ?? {},
+      ),
+      ...validateOverlayPlacement(
+        projectBundle.value,
+        options.project.fileName,
+        projectBundle,
+        componentDefs,
       ),
     ],
     project: projectBundle.value,

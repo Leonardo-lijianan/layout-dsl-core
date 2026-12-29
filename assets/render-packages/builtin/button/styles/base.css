@@ -46,17 +46,17 @@
   font-size: 13px;
 }
 
-.button.is-block {
+.button.block {
   width: 100%;
 }
 
-.button.is-danger {
+.button.danger {
   border-color: #dc2626;
   background: #dc2626;
   color: #fff;
 }
 
-.button.is-loading {
+.button.loading {
   cursor: progress;
   opacity: 0.75;
 }

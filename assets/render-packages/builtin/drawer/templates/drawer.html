@@ -1,7 +1,8 @@
-<div class="drawer" data-crp-style="style" data-crp-class="placement maskClosable">
-  <header class="drawer__header" data-crp-slot="header">
-    <h3 class="drawer__title" data-crp-prop="title"></h3>
+<div class="drawer ${crp.placement} ${crp.maskClosable}" style="${crp.style}">
+  <header class="drawer__header">
+    <slot name="header"></slot>
+    <h3 class="drawer__title">${crp.title}</h3>
   </header>
-  <div class="drawer__body" data-crp-children></div>
-  <footer class="drawer__footer" data-crp-slot="footer"></footer>
+  <div class="drawer__body"><slot></slot></div>
+  <footer class="drawer__footer"><slot name="footer"></slot></footer>
 </div>

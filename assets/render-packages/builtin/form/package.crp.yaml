@@ -1,12 +1,11 @@
-crp_version: "0.1.0"
+crp_version: "0.2.0"
 id: "builtin:form"
-version: "1.0.0"
+version: "2.0.0"
 component:
   type: Form
   version: 1
 bindings:
   props: [layout, style]
-  children: true
   slots: []
 defaultVariant: default
 variants:

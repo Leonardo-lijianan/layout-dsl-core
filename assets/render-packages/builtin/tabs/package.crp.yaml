@@ -1,12 +1,11 @@
-crp_version: "0.1.0"
+crp_version: "0.2.0"
 id: "builtin:tabs"
-version: "1.0.0"
+version: "2.0.0"
 component:
   type: Tabs
   version: 1
 bindings:
-  props: [style]
-  children: true
+  props: [items, activeKey, onChange, style]
   slots: [tab]
 defaultVariant: default
 variants:

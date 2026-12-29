@@ -15,6 +15,6 @@
   color: #1e293b;
 }
 
-.radio-group.is-disabled {
+.radio-group.disabled {
   opacity: 0.55;
 }

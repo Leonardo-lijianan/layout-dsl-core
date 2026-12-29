@@ -1,6 +1,24 @@
-<div class="table" data-crp-style="style" data-crp-class="size pagination loading">
+<div class="table ${crp.size} ${crp.pagination} ${crp.loading}" style="${crp.style}">
   <table class="table__table">
-    <thead class="table__head"></thead>
-    <tbody class="table__body" data-crp-children></tbody>
+    <thead class="table__head">
+      <tr>
+        <template crp-each="${crp.columns}">
+          <th>${item.title}</th>
+        </template>
+      </tr>
+    </thead>
+    <tbody class="table__body" crp-if="${crp.rows}">
+      <template crp-each="${crp.rows}">
+        <tr>
+          <template crp-each="${crp.columns} as col">
+            <td>${item[col.key]}</td>
+          </template>
+        </tr>
+      </template>
+      <slot></slot>
+    </tbody>
+    <tbody class="table__body" crp-else>
+      <tr><td class="table__empty" colspan="999">${crp.emptyState.text}</td></tr>
+    </tbody>
   </table>
 </div>

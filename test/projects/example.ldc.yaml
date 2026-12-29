@@ -1,6 +1,6 @@
 # projects/example.ldc.yaml
 # 新规则示例：layout(排版树) + overlays(浮层区) + state/actions/dicts/permissions
-ldc_version: "0.1.0"           # 必填，LDC 契约版本
+ldc_version: "0.2.0"           # 必填，LDC 契约版本
 version: "1.0.0"                # 必填 语义化版本
 
 # ---------- meta ----------
@@ -56,19 +56,19 @@ dicts:                           # 可选；每项 [{label,value,color}]
 renderers:
   Card:
     package: builtin:card
-    version: "1.0.0"
+    version: "2.0.0"
     variant: outlined
   Button:
     package: builtin:button
-    version: "1.0.0"
+    version: "2.0.0"
     variant: primary
   Alert:
     package: builtin:alert
-    version: "1.0.0"
+    version: "2.0.0"
     variant: info
   Tag:
     package: builtin:tag
-    version: "1.0.0"
+    version: "2.0.0"
     variant: blue
 
 # ---------- actions ----------

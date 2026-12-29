@@ -9,6 +9,6 @@
   border-radius: 6px;
 }
 
-.image.is-preview .image__img {
+.image.preview .image__img {
   cursor: zoom-in;
 }

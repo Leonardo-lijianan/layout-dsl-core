@@ -13,8 +13,8 @@
   border-top: 1px solid #dce2ec;
 }
 
-.divider.is-dashed::before,
-.divider.is-dashed::after {
+.divider.dashed::before,
+.divider.dashed::after {
   border-top-style: dashed;
 }
 

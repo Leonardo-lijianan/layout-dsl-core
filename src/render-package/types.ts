@@ -19,7 +19,6 @@ interface RenderPackageManifest {
   };
   bindings: {
     props: string[];
-    children?: boolean;
     slots: string[];
   };
   defaultVariant: string;

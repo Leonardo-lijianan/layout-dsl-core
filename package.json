@@ -1,6 +1,6 @@
 {
   "name": "layout-dsl-core",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Layout DSL validation built on any-dsl-core",
   "license": "Apache-2.0",
   "author": "Leonardo <3572113478@qq.com>",
@@ -58,7 +58,7 @@
     "dist/",
     "assets/",
     "bin/",
-    "docs/project-and-code-conventions.md"
+    "docs/"
   ],
   "publishConfig": {
     "access": "public"
@@ -80,7 +80,7 @@
     "check:fix": "biome check --write ."
   },
   "dependencies": {
-    "any-dsl-core": "0.1.0"
+    "any-dsl-core": "0.1.1"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",

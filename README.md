@@ -68,22 +68,26 @@ of a Component Catalog (CCL) component. Each package directory contains `package
 `templates/`, `styles/`, and optional `assets/`. The manifest is validated against `crp.adc.yaml`;
 component definitions remain in CCL catalogs.
 
-Templates bind text with `data-crp-prop="title"`, the `style` object with
-`data-crp-style="style"`, boolean/enum properties to CSS classes with `data-crp-class`, and boolean
-HTML attributes with `data-crp-attr`. Every referenced property must be listed in `bindings.props`.
-Child content uses `data-crp-children`; named content uses `data-crp-slot="footer"`. Bound styles
-are applied through a CSS-property allowlist, and component values can only create safe class names.
-Boolean class bindings add `is-<prop>` or `is-not-<prop>`; enum/string values add
-`<prop>--<value>`.
-Bound `style` values are applied inline after the variant stylesheet, so explicit component style
-properties take precedence over package defaults.
+Templates use `${...}` expressions in text and attributes. Every referenced property must be listed
+in `bindings.props`. A boolean property in `class="${crp.disabled}"` adds the kebab-case class name
+(`disabled`); an enum or string property adds `<prop>--<value>`. `style` must be exactly
+`style="${crp.style}"`; its object is applied inline through a CSS-property allowlist after the
+variant stylesheet. Boolean HTML attributes use `disabled="${crp.disabled}"`.
+
+Lists render with a template loop, for example
+`<template crp-each="${crp.items}"><li>${item.label}</li></template>`.
+Conditional branches use `crp-if`, `crp-else-if`, and `crp-else` on sibling elements or templates.
+Conditions support `${...}` paths, string/number/boolean/null literals, `!`, comparisons, `&&`, and
+`||`. Child content is rendered through `<slot></slot>`; named content uses
+`<slot name="footer"></slot>`. Static package assets referenced by `src`/`href` are inlined, and
+dynamic URLs must use a safe scheme.
 The LDC project selects one package variant per component type:
 
 ```yaml
 renderers:
   Card:
     package: "builtin:card"
-    version: "1.0.0"
+    version: "2.0.0"
     variant: outlined
 ```
 
@@ -95,9 +99,15 @@ examples include Card (default/outlined), Button (default/primary/danger), Alert
 (info/success/warning/error), and
 Tag (neutral/blue/green) packages.
 
-LDC-specific structure and domain conventions are in
-[project-and-code-conventions.md](./docs/project-and-code-conventions.md). The generic ADC spec
-format is documented by the `any-dsl-core` dependency.
+## Format documentation
+
+- [LDC project format](./docs/ldc-project-format.md)
+- [CCL component catalog format](./docs/ccl-format.md)
+- [CRP render packages and template syntax](./docs/crp-template-syntax.md)
+- [Version compatibility](./docs/version-compatibility.md)
+- [Project and code conventions](./docs/project-and-code-conventions.md)
+
+The generic ADC spec format is documented by the `any-dsl-core` dependency.
 
 ## Local commands
 

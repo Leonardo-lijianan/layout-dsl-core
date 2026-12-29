@@ -1,3 +1,6 @@
-<ol class="steps" data-crp-style="style" data-crp-class="size">
-  <li class="steps__item steps__item--current"></li>
+<ol class="steps ${crp.size}" style="${crp.style}">
+  <template crp-each="${crp.items}">
+    <li class="steps__item steps__item--current" crp-if="${index} == ${crp.current}">${item.title}</li>
+    <li class="steps__item" crp-else>${item.title}</li>
+  </template>
 </ol>

@@ -8,6 +8,7 @@ import {
   findDuplicateComponents,
   loadComponentCatalog,
   loadComponentCatalogFiles,
+  validateOverlayPlacement,
 } from './ccl/index.js';
 import { loadLdcProjectFile } from './loader.js';
 import type { ParsedRenderPackage } from './render-package/index.js';
@@ -97,6 +98,13 @@ async function validateLdcProjectFile(
       resolvedProjectPath,
       componentDefs,
       renderPackageBundles,
+      loaded.specs.get(CCL_SPEC_ID)?.types ?? {},
+    ),
+    ...validateOverlayPlacement(
+      projectBundle.value,
+      resolvedProjectPath,
+      projectBundle,
+      componentDefs,
     ),
   ];
 

@@ -7,7 +7,7 @@
   flex-direction: column;
 }
 
-.row.is-wrap {
+.row.wrap {
   flex-wrap: wrap;
 }
 

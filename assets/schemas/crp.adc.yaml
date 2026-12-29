@@ -1,6 +1,6 @@
 adc-version: "0.1"
 id: "crp:render-package"
-version: "0.1.0"
+version: "0.2.0"
 
 imports:
   - "ccl:components"
@@ -29,7 +29,6 @@ types:
     type: object
     fields:
       props: { type: array, of: { type: string }, uniqueItems: true, required: true }
-      children: { type: boolean }
       slots: { type: array, of: { type: string }, uniqueItems: true, required: true }
     additionalProperties: false
 

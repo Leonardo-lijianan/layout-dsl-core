@@ -1,7 +1,7 @@
 # schemas/ccl.adc.yaml
 adc-version: "0.1"
 id: "ccl:components"
-version: "0.1.0"
+version: "0.2.0"
 
 imports:
   - "adc:core"
@@ -20,6 +20,7 @@ types:
       version:  { type: integer, minimum: 1, required: true }
       label:    { type: string, required: true }
       category: { type: string, required: true }
+      overlay:  { type: boolean }
       icon:     { type: string }
       capabilities:
         type: object

@@ -31,13 +31,13 @@
   background: #64748b;
 }
 
-.badge.is-dot {
+.badge.dot {
   min-width: 8px;
   width: 8px;
   height: 8px;
   padding: 0;
 }
 
-.badge.is-dot .badge__text {
+.badge.dot .badge__text {
   display: none;
 }

@@ -17,10 +17,15 @@
   color: #475569;
 }
 
-.table.is-small .table__table {
+.table.size--small .table__table {
   font-size: 11px;
 }
 
-.table.is-loading {
+.table.loading {
   opacity: 0.6;
+}
+.table__empty {
+  padding: 20px 12px;
+  color: #94a3b8;
+  text-align: center;
 }

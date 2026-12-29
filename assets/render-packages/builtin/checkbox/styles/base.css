@@ -15,6 +15,6 @@
   color: #1e293b;
 }
 
-.checkbox-group.is-disabled {
+.checkbox-group.disabled {
   opacity: 0.55;
 }

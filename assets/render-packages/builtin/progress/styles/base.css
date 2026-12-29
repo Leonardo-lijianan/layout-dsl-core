@@ -38,6 +38,6 @@
   height: 12px;
 }
 
-.progress.is-not-showInfo .progress__info {
+.progress__info:not(.show-info) {
   display: none;
 }

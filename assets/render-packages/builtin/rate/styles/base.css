@@ -14,6 +14,6 @@
   letter-spacing: 2px;
 }
 
-.rate.is-disabled {
+.rate.disabled {
   opacity: 0.55;
 }

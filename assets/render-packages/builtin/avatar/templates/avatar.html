@@ -1,3 +1,4 @@
-<span class="avatar" data-crp-style="style" data-crp-class="size shape">
-  <span class="avatar__text" data-crp-prop="text"></span>
+<span class="avatar ${crp.size} ${crp.shape}" style="${crp.style}">
+  <img crp-if="${crp.imageUrl}" class="avatar__image" src="${crp.imageUrl}" alt="">
+  <span crp-else class="avatar__text">${crp.text}</span>
 </span>

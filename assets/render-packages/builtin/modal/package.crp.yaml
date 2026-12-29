@@ -1,12 +1,11 @@
-crp_version: "0.1.0"
+crp_version: "0.2.0"
 id: "builtin:modal"
-version: "1.0.0"
+version: "2.0.0"
 component:
   type: Modal
-  version: 1
+  version: 2
 bindings:
   props: [title, width, centered, maskClosable, style]
-  children: true
   slots: [header, footer]
 defaultVariant: default
 variants:

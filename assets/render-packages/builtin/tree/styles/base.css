@@ -9,7 +9,7 @@
   list-style: none;
 }
 
-.tree.is-showLine .tree__list {
+.tree.show-line .tree__list {
   border-left: 1px solid #e2e8f0;
   padding-left: 8px;
 }

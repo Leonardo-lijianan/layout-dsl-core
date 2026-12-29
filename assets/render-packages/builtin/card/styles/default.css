@@ -4,19 +4,19 @@
   background: #fff;
 }
 
-.card.is-not-bordered {
+.card:not(.bordered) {
   border-color: transparent;
 }
 
-.card.is-shadow {
+.card.shadow {
   box-shadow: 0 4px 14px rgb(35 48 70 / 12%);
 }
 
-.card.is-hoverable {
+.card.hoverable {
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 
-.card.is-hoverable:hover {
+.card.hoverable:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgb(35 48 70 / 16%);
 }

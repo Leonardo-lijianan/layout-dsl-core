@@ -19,10 +19,10 @@
   text-decoration: underline;
 }
 
-.typography.is-strong {
+.typography.strong {
   font-weight: 700;
 }
 
-.typography.is-italic {
+.typography.italic {
   font-style: italic;
 }

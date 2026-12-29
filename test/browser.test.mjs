@@ -83,7 +83,7 @@ test('validates the example LDC project from in-memory sources', async () => {
 
 test('reports schema failures and duplicate component definitions in memory', async () => {
   const projectSource = (await readFile(projectUrl, 'utf8')).replace(
-    'ldc_version: "0.1.0"',
+    'ldc_version: "0.2.0"',
     'ldc_version: "invalid"',
   );
   const inputs = await getBundledInputs(projectSource);
@@ -268,4 +268,31 @@ test('reports matching Node and browser locations for a missing reference', asyn
   } finally {
     await rm(temporaryDirectory, { recursive: true, force: true });
   }
+});
+
+test('rejects legacy data-crp bindings in render templates', async () => {
+  const inputs = await getBundledInputs(await readFile(projectUrl, 'utf8'));
+  const cardPackageIndex = inputs.renderPackages.findIndex((item) =>
+    item.fileName.startsWith('builtin/card/'),
+  );
+  const cardPackage = inputs.renderPackages[cardPackageIndex];
+  const legacyPackage = {
+    ...cardPackage,
+    files: cardPackage.files.map((file) =>
+      file.path.endsWith('.html')
+        ? { ...file, content: '<article data-crp-prop="title"></article>' }
+        : file,
+    ),
+  };
+  const renderPackages = [...inputs.renderPackages];
+  renderPackages[cardPackageIndex] = legacyPackage;
+  const result = validateLdcProjectSource({ ...inputs, renderPackages });
+
+  assert.ok(
+    result.issues.some(
+      (issue) =>
+        issue.code === 'render-package-unsafe-template' &&
+        issue.message.includes('unsupported legacy binding'),
+    ),
+  );
 });

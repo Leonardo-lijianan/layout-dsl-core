@@ -13,3 +13,16 @@
 .tabs__panel {
   padding: 8px 0;
 }
+.tabs__tab {
+  border: 0;
+  background: none;
+  padding: 8px 10px;
+  color: #64748b;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tabs__tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
